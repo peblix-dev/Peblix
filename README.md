@@ -1,6 +1,10 @@
 <div align="center">
 
-<img src="assets/readme/brand-emblem.png" alt="Peblix Logo" width="96" height="96" />
+<img src="assets/readme/peblix-hero-banner.jpg" alt="Peblix — Free & Open-Source Windows AI Desktop Companion" width="100%" />
+
+<br /><br />
+
+<img src="assets/readme/brand-emblem.png" alt="Peblix Logo" width="76" height="76" />
 
 # Peblix
 
