@@ -1,135 +1,108 @@
-<div align="center">
+<p align="center">
+  <img src="assets/banner.png" alt="Peblix — Free & Open-Source Windows AI Desktop Companion" width="100%" />
+</p>
 
-<img src="assets/readme/peblix-hero-banner.jpg" alt="Peblix — Free & Open-Source Windows AI Desktop Companion" width="100%" />
+<p align="center">
+  <a href="https://github.com/peblix-dev/Peblix/releases"><img src="https://img.shields.io/badge/Price-100%25%20Free-10B981?style=for-the-badge" alt="100% Free" /></a>
+  <a href="https://v2.tauri.app/"><img src="https://img.shields.io/badge/Built%20with-Tauri%20v2-0284C7?style=for-the-badge&logo=tauri&logoColor=white" alt="Tauri v2" /></a>
+  <img src="https://img.shields.io/badge/Platform-Windows%2010%2F11-0F172A?style=for-the-badge&logo=windows11&logoColor=white" alt="Windows 10/11" />
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-F59E0B?style=for-the-badge" alt="MIT License" /></a>
+</p>
 
-<br /><br />
-
-<img src="assets/readme/brand-emblem.png" alt="Peblix Logo" width="76" height="76" />
-
-# Peblix
-
-**Free & Open-Source Windows AI Desktop Companion**
-
-[![100% Free](https://img.shields.io/badge/Price-100%25%20Free-10B981?style=for-the-badge)](https://github.com/peblix-dev/Peblix)
-[![Tauri v2](https://img.shields.io/badge/Tauri-v2-24C8DB?style=for-the-badge&logo=tauri&logoColor=white)](https://tauri.app/)
-[![Windows 11](https://img.shields.io/badge/Windows-10%20%2F%2011-0078D6?style=for-the-badge&logo=windows11&logoColor=white)](https://github.com/peblix-dev/Peblix)
-[![MIT License](https://img.shields.io/badge/License-MIT-FF9B32?style=for-the-badge)](LICENSE)
-[![Open Source](https://img.shields.io/badge/Open-Source-17191E?style=for-the-badge&logo=github)](https://github.com/peblix-dev/Peblix)
-
-Your vision-guided, autonomous desktop AI companion that lives cleanly on your screen — built with **Tauri v2 (Rust)**, **React + TypeScript**, and a **Python Set-of-Mark Computer-Use Sidecar**.
-
-[Features](#features) · [Characters](#4-selectable-characters) · [Quick Start](#quick-start) · [Hotkeys](#global-hotkeys) · [Architecture](#architecture)
-
-</div>
+<p align="center">
+  <strong>An ultra-lightweight, vision-guided AI desktop companion for Windows.</strong><br />
+  Control your PC with natural voice or text — powered by Tauri v2, Rust, and a Set-of-Mark Vision Python sidecar.
+</p>
 
 ---
 
-## 4 Selectable Characters
+## ✨ Why Peblix?
 
-Customize your companion's shell finish (`Pearl White`, `Matte Obsidian`, `Brushed Titanium`, `Deep Teal`), eye & core glow (`Warm Amber`, `Electric Cyan`, `Emerald`, `Soft Violet`, `Coral`), overlay size (`Mini`, `Standard`, `Large`), and idle opacity — all reflected live on your desktop.
+Most desktop agents are heavy Electron apps that eat 400+ MB of RAM or rely on brittle hardcoded scripts. **Peblix** is built from the ground up to stay invisible until you need it:
 
-| <img src="assets/readme/pearl-bot.png" alt="Pearl Bot" width="130" /> | <img src="assets/readme/aero-orb.png" alt="Aero Orb" width="130" /> | <img src="assets/readme/cyber-cat.png" alt="Cyber Cat" width="130" /> | <img src="assets/readme/mini-dot.png" alt="Mini Dot" width="130" /> |
-| :---: | :---: | :---: | :---: |
-| **Pearl Bot**<br><sub>3D ceramic desk companion</sub> | **Aero Orb**<br><sub>Frosted glass orbital core</sub> | **Cyber Cat**<br><sub>Articulated ears + visor</sub> | **Mini Dot**<br><sub>Stealth corner micro-orb</sub> |
-
----
-
-## Features
-
-- **Apple Liquid Glass UI (Light, Dark & Auto OS Sync):** Translucent frosted glass Command Center, Companion Studio, Automation Lab, and Settings with automatic Windows Light/Dark theme detection.
-- **Smart Click-Through Desktop Overlay:** Stays always-on-top above the taskbar with `set_ignore_cursor_events` on transparent areas — hover to drag/click, or click through directly to windows underneath.
-- **8 Expressive Animation States:** `Idle`, `Listening`, `Thinking`, `Working`, `Speaking`, `Success`, `Error`, and `Sleeping` with cursor eye-tracking and live speech lip/glow sync.
-- **Universal Set-of-Mark (SoM) Windows Agent (`agent_sidecar`):**
-  - Captures the active monitor (`mss` + `Pillow`), overlays numbered UIA bounding boxes (`[1]`, `[2]`, ... via `pywinauto`), and executes general-purpose keyboard/mouse primitives (`click_tag`, `click_xy`, `type_text`, `hotkey`, `scroll`, `drag_xy`, `ask_user`, `complete_goal`).
-  - **Observe → Reason → Act → Verify** loop with anti-loop protection, Per-Monitor DPI Awareness v2, foreground window focus guard before typing, clipboard-safe Unicode/Hinglish pasting, and pause/resume/reply controls.
-  - **Hard Safety Gate:** Forces interactive **Confirm / Cancel** approval before destructive actions (`delete`, `remove`, `send`, `submit`, `pay`, `checkout`, `Alt+F4`, etc.).
-- **Voice Input & Neural TTS:**
-  - Press `Alt + Space` for voice commands (Gemini audio, OpenAI Whisper, or **100% offline `faster-whisper`** STT for Local Ollama).
-  - Warm neural speech via `msedge-tts` (`en-US-AvaNeural` / `en-IN-NeerjaNeural` for English & Hinglish).
-- **BYOK + Local AI Providers:** Supports **Google Gemini** (`gemini-2.5-flash`), **OpenAI** (`gpt-4o-mini`), and **Local Ollama** (`http://localhost:11434`), stored securely with Windows DPAPI encryption.
-- **Ultra-Lightweight Footprint & Eco Mode:** Lazy-loaded Settings window destroyed on close, throttled idle polling, and an **Eco Mode** toggle for near-zero idle GPU/CPU usage.
+* **⚡ Ultra-Lightweight Native Shell:** Built with **Tauri v2 + Windows WebView2** — idles at **~0–1% CPU** and **~40–60 MB RAM**.
+* **👁️ Vision-First Autonomous Engine:** Uses real-time screenshots + **Set-of-Mark (SoM) UIA tagging** (up to 85 viewport-prioritized tags) with normalized coordinate fallbacks and multi-monitor support.
+* **🎭 4 Selectable Characters × 8 Live States:** Switch anytime between **Pearl Bot**, **Aero Orb**, **Cyber Cat**, and **Mini Dot** — each reacting dynamically across `Idle`, `Listening`, `Thinking`, `Working`, `Speaking`, `Success`, `Error`, and `Sleeping`.
+* **🛡️ Built-in Safety & Control:**
+  * **Foreground Focus Guard** before typing or sending hotkeys.
+  * **Hard Backend Safety Gate** that prompts `Confirm / Cancel` before destructive actions.
+  * **Real Pause / Resume / Cancel** anytime with `Esc` or the floating micro-pill.
+  * **Interactive `ask_user` Inline Replies** when the agent needs clarification mid-task.
+* **🔐 Local-First & Private (BYOK):** Bring your own **Gemini**, **OpenAI**, or **Local Ollama** endpoint. API keys are encrypted locally using **Windows DPAPI**.
 
 ---
 
-## Global Hotkeys
+## ⌨️ Global Shortcuts
 
 | Shortcut | Action |
 | :--- | :--- |
-| `Alt + Space` | Toggle Voice Listening ON / OFF |
-| `Alt + H` | Show / Hide floating Companion overlay |
-| `Esc` | Immediately Pause / Stop active Agent task |
+| `Alt + Space` | Toggle Voice / Command Bar (`Listening`) |
+| `Alt + H` | Show / Hide Floating Companion Overlay |
+| `Esc` | Instantly Pause / Abort Active Agent Task |
 
 ---
 
-## Quick Start
+## 🚀 Quick Start (Windows Installer)
+
+1. Go to [**Releases**](https://github.com/peblix-dev/Peblix/releases) and download the latest `Peblix_*_x64-setup.exe`.
+2. Run the installer and launch **Peblix**.
+3. Open **Settings** from the System Tray icon, add your **Gemini**, **OpenAI**, or **Ollama** configuration, and press `Alt + Space` to start.
+
+---
+
+## 🛠️ Run from Source (Developers)
 
 ### Prerequisites
-- **Windows 10 / 11** (64-bit) with Edge WebView2 Runtime
-- **Node.js 18+**, **Rust (`cargo`)**, and **Python 3.10+** (for building/running from source)
 
-### 1. Clone & Install Frontend Dependencies
+* **Windows 10 / 11** (x64)
+* **Node.js 18+** & **Rust (Cargo)**
+* **Python 3.10+**
+
+### 1. Clone the Repository
+
 ```powershell
 git clone https://github.com/peblix-dev/Peblix.git
 cd Peblix
-npm install
 ```
 
-### 2. Set Up the Python Sidecar (`agent_sidecar`)
+### 2. Setup Python Automation Sidecar
+
 ```powershell
 cd agent_sidecar
 python -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
-.\.venv\Scripts\playwright.exe install chromium
+.\.venv\Scripts\activate
+pip install -r requirements.txt
+playwright install chromium
 cd ..
 ```
 
-### 3. Run in Development Mode
+### 3. Install Frontend Dependencies & Launch Dev Mode
+
 ```powershell
-npm run tauri:dev
+npm install
+npm run tauri dev
 ```
 
-### 4. Build Standalone Windows `.exe` & Installers
-1. Bundle the Python sidecar with PyInstaller:
-   ```powershell
-   cd agent_sidecar
-   .\.venv\Scripts\pyinstaller.exe --noconfirm --clean sidecar.spec
-   cd ..
-   ```
-2. Build the Tauri release binary & `.msi` / `-setup.exe` installers:
-   ```powershell
-   npm run tauri:build
-   ```
-   Outputs are generated in `src-tauri/target/release/` (`peblix.exe` plus `bundle/nsis/` and `bundle/msi/`), or launch directly with `run-peblix.bat`.
+### 4. Build Production Windows Installer
+
+```powershell
+npm run tauri build
+```
 
 ---
 
-## Architecture
+## 🏗️ Architecture
 
 ```text
-+-------------------------------------------------------------------+
-|                     Tauri v2 Shell (Rust)                         |
-|  - Transparent click-through Overlay (160x200) & System Tray      |
-|  - Lazy-loaded Settings / Command Center (destroyed on close)     |
-|  - Global hotkeys (Alt+Space, Alt+H, Esc) & sidecar lifecycle     |
-+---------------------------------+---------------------------------+
-                                  | IPC / HTTP (127.0.0.1:8765)
-+---------------------------------v---------------------------------+
-|            React + TypeScript + Apple Liquid Glass UI             |
-|  - 4 Characters (PearlBot, AeroOrb, CyberCat, MiniDot)            |
-|  - Live Observe -> Act -> Verify trace timeline & micro-pill      |
-+---------------------------------+---------------------------------+
-                                  |
-+---------------------------------v---------------------------------+
-|              Python FastAPI Sidecar (agent_sidecar)               |
-|  - vision_som.py : mss screenshot + pywinauto UIA Set-of-Mark     |
-|  - actions.py    : DPI-aware clicks, focus-guarded typing, scroll |
-|  - agent_brain.py: Gemini / OpenAI / Ollama vision reasoning loop |
-|  - server.py     : FastAPI endpoints + offline faster-whisper STT |
-+-------------------------------------------------------------------+
+Peblix/
+├── src/             # React + TypeScript UI (Overlay, Settings, 4 Characters × 8 States)
+├── src-tauri/       # Rust + Tauri v2 (Window management, Tray, Hotkeys, Sidecar lifecycle)
+├── agent_sidecar/   # Python FastAPI Sidecar (Observe → Reason → Act → Verify Vision Loop)
+└── assets/          # Brand assets & README media
 ```
 
 ---
 
-## License
+## 📄 License
 
-Released under the [MIT License](LICENSE). **Peblix** is 100% free and open-source.
+Distributed under the MIT License. 100% free and open-source — see [LICENSE](LICENSE) for details.
