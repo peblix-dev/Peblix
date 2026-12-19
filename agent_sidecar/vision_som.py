@@ -47,7 +47,8 @@ UIA_TIMEOUT_SEC = 1.5
 UIA_MAX_DEPTH = 10
 UIA_MAX_VISITED = 600
 UIA_MAX_TAGS = 85
-COMPANION_OVERLAY_TITLE = "Companion Overlay"
+COMPANION_OVERLAY_TITLE = "Peblix Overlay"
+COMPANION_OVERLAY_TITLES = {"Peblix Overlay", "Companion Overlay"}
 _BROWSER_HINTS = ("chrome", "edge", "firefox", "brave", "opera", "chromium")
 
 # High-contrast pill palette for SoM tags (fill RGB, text RGB)
@@ -109,7 +110,7 @@ def get_companion_overlay_rects() -> list[tuple[int, int, int, int]]:
             if not win32gui.IsWindowVisible(hwnd):
                 return
             title = (win32gui.GetWindowText(hwnd) or "").strip()
-            if title == COMPANION_OVERLAY_TITLE:
+            if title in COMPANION_OVERLAY_TITLES:
                 l, t, r, b = win32gui.GetWindowRect(hwnd)
                 if r > l and b > t:
                     rects.append((int(l), int(t), int(r), int(b)))
@@ -137,7 +138,7 @@ def get_foreground_window_info(exclude_overlay: bool = True) -> tuple[str, dict[
         if not hwnd:
             return "Desktop", {"x": 0, "y": 0, "w": 0, "h": 0}, 0
         title = (win32gui.GetWindowText(hwnd) or "").strip()
-        if exclude_overlay and title == COMPANION_OVERLAY_TITLE:
+        if exclude_overlay and title in COMPANION_OVERLAY_TITLES:
             return "Desktop", {"x": 0, "y": 0, "w": 0, "h": 0}, 0
         l, t, r, b = win32gui.GetWindowRect(hwnd)
         return (

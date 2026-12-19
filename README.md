@@ -44,7 +44,7 @@ Most desktop agents are heavy Electron apps that eat 400+ MB of RAM or rely on b
 
 ## 🚀 Quick Start (Windows Installer)
 
-1. Go to [**Releases**](https://github.com/peblix-dev/Peblix/releases) and download the latest `Peblix_*_x64-setup.exe`.
+1. Go to [**Releases**](https://github.com/peblix-dev/Peblix/releases) (or build locally using the steps below) and download `Peblix_1.0.0_x64-setup.exe`.
 2. Run the installer and launch **Peblix**.
 3. Open **Settings** from the System Tray icon, add your **Gemini**, **OpenAI**, or **Ollama** configuration, and press `Alt + Space` to start.
 
@@ -80,14 +80,22 @@ cd ..
 
 ```powershell
 npm install
-npm run tauri dev
+npm run tauri:dev
 ```
 
 ### 4. Build Production Windows Installer
 
-```powershell
-npm run tauri build
-```
+1. Bundle the Python sidecar with PyInstaller (creates `agent_sidecar/dist/sidecar/`):
+   ```powershell
+   cd agent_sidecar
+   .\.venv\Scripts\python.exe -m pip install pyinstaller
+   .\.venv\Scripts\pyinstaller.exe --noconfirm --clean sidecar.spec
+   cd ..
+   ```
+2. Build the Tauri release binary & `.msi` / `-setup.exe` installers:
+   ```powershell
+   npm run tauri:build
+   ```
 
 ---
 
