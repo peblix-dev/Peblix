@@ -3,6 +3,7 @@
 </p>
 
 <p align="center">
+  <a href="https://github.com/peblix-dev/Peblix/releases/tag/v1.0.0"><img src="https://img.shields.io/badge/Release-v1.0.0-6366F1?style=for-the-badge" alt="Release v1.0.0" /></a>
   <a href="https://github.com/peblix-dev/Peblix/releases"><img src="https://img.shields.io/badge/Price-100%25%20Free-10B981?style=for-the-badge" alt="100% Free" /></a>
   <a href="https://v2.tauri.app/"><img src="https://img.shields.io/badge/Built%20with-Tauri%20v2-0284C7?style=for-the-badge&logo=tauri&logoColor=white" alt="Tauri v2" /></a>
   <img src="https://img.shields.io/badge/Platform-Windows%2010%2F11-0F172A?style=for-the-badge&logo=windows11&logoColor=white" alt="Windows 10/11" />
@@ -10,25 +11,31 @@
 </p>
 
 <p align="center">
-  <strong>An ultra-lightweight, vision-guided AI desktop companion for Windows.</strong><br />
-  Control your PC with natural voice or text — powered by Tauri v2, Rust, and a Set-of-Mark Vision Python sidecar.
+  <strong>An ultra-lightweight, vision-guided AI desktop companion for Windows (~45 MB RAM, ~0–1% idle CPU).</strong><br />
+  Control your PC with natural voice or text — powered by Tauri v2 (Rust) and a Set-of-Mark Vision Python sidecar.
+</p>
+
+<p align="center">
+  <a href="https://github.com/peblix-dev/Peblix/releases"><strong>⬇️ Windows Installer (.exe)</strong></a> &nbsp;•&nbsp;
+  <a href="https://peblix-dev.github.io/Peblix/"><strong>🌐 Interactive Web Demo</strong></a> &nbsp;•&nbsp;
+  <a href="#-run-from-source-developers"><strong>🛠️ Source Setup</strong></a>
 </p>
 
 ---
 
 ## ✨ Why Peblix?
 
-Most desktop agents are heavy Electron apps that eat 400+ MB of RAM or rely on brittle hardcoded scripts. **Peblix** is built from the ground up to stay invisible until you need it:
+Most desktop AI agents ship on Electron and eat **450 MB+ of RAM** just sitting idle. **Peblix v1.0.0** is built from the ground up to stay fast, safe, and unobtrusive:
 
-* **⚡ Ultra-Lightweight Native Shell:** Built with **Tauri v2 + Windows WebView2** — idles at **~0–1% CPU** and **~40–60 MB RAM**.
-* **👁️ Vision-First Autonomous Engine:** Uses real-time screenshots + **Set-of-Mark (SoM) UIA tagging** (up to 85 viewport-prioritized tags) with normalized coordinate fallbacks and multi-monitor support.
-* **🎭 4 Selectable Characters × 8 Live States:** Switch anytime between **Pearl Bot**, **Aero Orb**, **Cyber Cat**, and **Mini Dot** — each reacting dynamically across `Idle`, `Listening`, `Thinking`, `Working`, `Speaking`, `Success`, `Error`, and `Sleeping`.
-* **🛡️ Built-in Safety & Control:**
+* **⚡ Native Tauri v2 (Rust) Shell:** Transparent WebView2 overlay, System Tray, global hotkeys (`Alt+Space`, `Alt+H`, `Esc`), and local **Windows DPAPI** encryption — idling at **~45 MB RAM** and **~0–1% CPU**.
+* **👁️ Set-of-Mark (SoM) Vision Engine:** Python FastAPI sidecar that tags up to **85 active UIA elements** and runs a deterministic **`Observe → Reason → Act → Verify`** loop with normalized coordinate fallbacks and multi-monitor support.
+* **🎭 4 Live Companions × 8 Real-Time States:** Switch anytime between **Pearl Bot**, **Aero Orb**, **Cyber Cat**, and **Mini Dot** — reacting across `Idle`, `Listening`, `Thinking`, `Working`, `Speaking`, `Success`, `Error`, and `Sleeping`.
+* **🛡️ Safety-First Execution:**
   * **Foreground Focus Guard** before typing or sending hotkeys.
-  * **Hard Backend Safety Gate** that prompts `Confirm / Cancel` before destructive actions.
-  * **Real Pause / Resume / Cancel** anytime with `Esc` or the floating micro-pill.
+  * **Confirmation Gate** (`Confirm / Cancel`) before risky or destructive actions.
+  * **Global `Esc` Kill-Switch** to pause or abort active tasks instantly.
   * **Interactive `ask_user` Inline Replies** when the agent needs clarification mid-task.
-* **🔐 Local-First & Private (BYOK):** Bring your own **Gemini**, **OpenAI**, or **Local Ollama** endpoint. API keys are encrypted locally using **Windows DPAPI**.
+* **🔐 100% Local-First & BYOK:** Bring your own **Gemini**, **OpenAI**, or **offline Ollama** endpoint — **zero Peblix backend servers, zero subscriptions**.
 
 ---
 
