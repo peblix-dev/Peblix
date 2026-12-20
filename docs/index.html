@@ -575,7 +575,7 @@
       border: 1px solid rgba(255, 255, 255, 0.08);
       background: #0E1015;
     }
-    .bezel-screen img {
+    .bezel-screen > img {
       width: 100%;
       height: auto;
       display: block;
@@ -975,6 +975,315 @@
       transform: translateY(0);
     }
 
+    /* Interactive Live Peblix Desktop Simulator (Inside #showcase) */
+    .sim-app {
+      background: #F6F8FB;
+      color: #0F172A;
+      border-radius: 14px;
+      overflow: hidden;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+    .sim-app.sim-dark {
+      background: #0B121D;
+      color: #F8FAFC;
+    }
+    .sim-titlebar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 16px;
+      border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+      background: rgba(255, 255, 255, 0.85);
+      font-size: 0.78rem;
+      flex-wrap: wrap;
+    }
+    .sim-app.sim-dark .sim-titlebar {
+      background: rgba(17, 25, 39, 0.9);
+      border-bottom-color: rgba(255, 255, 255, 0.08);
+    }
+    .sim-brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+    }
+    .sim-brand img {
+      width: 22px;
+      height: 22px;
+      flex-shrink: 0;
+      border-radius: 6px;
+      object-fit: contain;
+    }
+    .sim-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 999px;
+      border: 1px solid rgba(15, 23, 42, 0.12);
+      background: rgba(15, 23, 42, 0.04);
+      color: inherit;
+      cursor: pointer;
+    }
+    .sim-app.sim-dark .sim-pill {
+      border-color: rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.06);
+    }
+    .sim-pill.is-green {
+      background: rgba(16, 185, 129, 0.12);
+      border-color: rgba(16, 185, 129, 0.32);
+      color: #059669;
+    }
+    .sim-app.sim-dark .sim-pill.is-green { color: #34D399; }
+
+    .sim-body {
+      display: grid;
+      grid-template-columns: 185px 270px 1fr;
+      min-height: 430px;
+    }
+    .sim-rail {
+      padding: 14px 12px;
+      border-right: 1px solid rgba(15, 23, 42, 0.08);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      background: rgba(255, 255, 255, 0.52);
+    }
+    .sim-app.sim-dark .sim-rail {
+      background: rgba(15, 23, 42, 0.5);
+      border-right-color: rgba(255, 255, 255, 0.08);
+    }
+    .sim-nav-btn {
+      width: 100%;
+      text-align: left;
+      border: 1px solid transparent;
+      background: transparent;
+      color: inherit;
+      padding: 9px 11px;
+      border-radius: 10px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      opacity: 0.72;
+      transition: all 0.15s ease;
+    }
+    .sim-nav-btn:hover { opacity: 1; background: rgba(15, 23, 42, 0.05); }
+    .sim-app.sim-dark .sim-nav-btn:hover { background: rgba(255, 255, 255, 0.06); }
+    .sim-nav-btn.active {
+      opacity: 1;
+      background: #FFFFFF;
+      border-color: rgba(15, 23, 42, 0.14);
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+    }
+    .sim-app.sim-dark .sim-nav-btn.active {
+      background: rgba(255, 255, 255, 0.09);
+      border-color: rgba(255, 155, 50, 0.45);
+    }
+
+    .sim-stage-col {
+      padding: 16px;
+      border-right: 1px solid rgba(15, 23, 42, 0.08);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      background: radial-gradient(circle at 50% 42%, rgba(255, 155, 50, 0.12), transparent 68%);
+    }
+    .sim-app.sim-dark .sim-stage-col {
+      border-right-color: rgba(255, 255, 255, 0.08);
+      background: radial-gradient(circle at 50% 42%, rgba(255, 155, 50, 0.14), transparent 68%), #0E1522;
+    }
+    .sim-svg-wrap {
+      width: 176px;
+      height: 184px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+    .sim-svg-wrap svg {
+      width: 100%;
+      height: 100%;
+      filter: drop-shadow(0 14px 20px rgba(15, 23, 42, 0.16));
+      animation: floatIdle 3.6s ease-in-out infinite;
+    }
+    .sim-state-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 5px;
+      width: 100%;
+    }
+    .sim-st-btn {
+      font-size: 0.68rem;
+      font-weight: 600;
+      padding: 5px 4px;
+      border-radius: 7px;
+      border: 1px solid rgba(15, 23, 42, 0.1);
+      background: rgba(255, 255, 255, 0.72);
+      color: inherit;
+      cursor: pointer;
+    }
+    .sim-app.sim-dark .sim-st-btn {
+      background: rgba(255, 255, 255, 0.06);
+      border-color: rgba(255, 255, 255, 0.1);
+    }
+    .sim-st-btn.active {
+      border-color: var(--vermilion);
+      background: rgba(217, 78, 40, 0.14);
+      color: var(--vermilion);
+    }
+    .sim-app.sim-dark .sim-st-btn.active {
+      border-color: var(--amber);
+      background: rgba(255, 155, 50, 0.18);
+      color: #FDE68A;
+    }
+
+    .sim-main-col {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .sim-cmd-bar {
+      display: flex;
+      gap: 8px;
+      padding: 5px;
+      border-radius: 12px;
+      background: #FFFFFF;
+      border: 1px solid rgba(15, 23, 42, 0.12);
+    }
+    .sim-app.sim-dark .sim-cmd-bar {
+      background: #141D2E;
+      border-color: rgba(255, 255, 255, 0.12);
+    }
+    .sim-cmd-bar input {
+      flex: 1;
+      border: none;
+      background: transparent;
+      color: inherit;
+      font-size: 0.84rem;
+      padding: 7px 9px;
+      outline: none;
+    }
+    .sim-chips {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+    .sim-chip {
+      text-align: left;
+      padding: 9px 11px;
+      border-radius: 10px;
+      border: 1px solid rgba(15, 23, 42, 0.1);
+      background: rgba(255, 255, 255, 0.78);
+      color: inherit;
+      font-size: 0.76rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+    .sim-app.sim-dark .sim-chip {
+      background: rgba(255, 255, 255, 0.05);
+      border-color: rgba(255, 255, 255, 0.1);
+    }
+    .sim-chip:hover { border-color: var(--vermilion); transform: translateY(-1px); }
+
+    .sim-timeline {
+      flex: 1;
+      border-radius: 12px;
+      background: #0F172A;
+      color: #E2E8F0;
+      padding: 12px 14px;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      min-height: 155px;
+      max-height: 205px;
+      overflow-y: auto;
+    }
+    .sim-log-row {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      line-height: 1.45;
+    }
+    .sim-badge {
+      font-size: 0.65rem;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 5px;
+      flex-shrink: 0;
+    }
+    .sim-gate-bar {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 12px;
+      border-radius: 10px;
+      background: rgba(245, 158, 11, 0.15);
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      font-size: 0.76rem;
+      font-weight: 600;
+    }
+    .sim-studio-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+    .sim-swatch-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+    .sim-swatch {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 2px solid rgba(15, 23, 42, 0.18);
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .sim-swatch:hover { transform: scale(1.1); }
+    .sim-swatch.active {
+      box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--vermilion);
+    }
+    .wave-bars {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      height: 16px;
+    }
+    .wave-bars span {
+      width: 3px;
+      height: 6px;
+      border-radius: 99px;
+      background: var(--amber);
+      transition: height 0.15s ease;
+    }
+    .wave-bars.is-on span {
+      animation: wavePulse 0.65s ease-in-out infinite alternate;
+    }
+    .wave-bars.is-on span:nth-child(2) { animation-delay: 0.15s; }
+    .wave-bars.is-on span:nth-child(3) { animation-delay: 0.3s; }
+    .wave-bars.is-on span:nth-child(4) { animation-delay: 0.45s; }
+    @keyframes wavePulse {
+      from { height: 4px; }
+      to { height: 15px; }
+    }
+    @media (max-width: 980px) {
+      .sim-body { grid-template-columns: 1fr; }
+      .sim-rail, .sim-stage-col { border-right: none; border-bottom: 1px solid rgba(15, 23, 42, 0.08); }
+    }
+
     /* Interactive Cursor Halo & Click Ripple (Desktop Fine Pointer) */
     #peblix-cursor-ring,
     #peblix-cursor-dot {
@@ -1365,17 +1674,143 @@
       </div>
 
       <div class="showcase-tabs">
-        <button class="showcase-tab active" onclick="switchShowcase('command-center', this)">Command Center (Light UI)</button>
+        <button class="showcase-tab active" onclick="switchShowcase('live-sim', this)">Interactive App UI (Live Demo)</button>
+        <button class="showcase-tab" onclick="switchShowcase('command-center', this)">Command Center (Light UI)</button>
         <button class="showcase-tab" onclick="switchShowcase('studio', this)">Companion Studio (Light UI)</button>
         <button class="showcase-tab" onclick="switchShowcase('banner', this)">Official Key Artwork</button>
       </div>
 
       <div class="display-bezel reveal">
         <div class="bezel-bar">
-          <span id="bezelTitle">peblix-command-center.png &mdash; Tauri v2 + WebView2</span>
-          <span>DPI Aware &bull; WDA_EXCLUDEFROMCAPTURE</span>
+          <span id="bezelTitle">Interactive Peblix Desktop UI &mdash; Try Companion Studio &amp; Safety Gate Live</span>
+          <span>Live SVG Engine &bull; Real App Theme Tokens</span>
         </div>
-        <div class="bezel-screen">
+
+        <!-- Live Interactive Desktop App Simulator -->
+        <div id="bezelLiveSim" class="bezel-screen">
+          <div class="sim-app" id="simAppRoot">
+            <div class="sim-titlebar">
+              <div class="sim-brand">
+                <img src="Peblix-Website-Assets/logos/app-icon.png" width="20" height="20" style="border-radius:6px;" alt="" />
+                <span>Peblix</span>
+                <span class="sim-pill">GEMINI</span>
+                <span class="sim-pill is-green"><span class="live-dot" style="width:6px;height:6px;box-shadow:none;"></span> Sidecar: Online</span>
+              </div>
+              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                <div class="wave-bars" id="simWave" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+                <button class="sim-pill" onclick="simTestVoice()">Test Voice (Alt+Space)</button>
+                <button class="sim-pill" id="simThemeBtn" onclick="toggleSimTheme()">Dark UI</button>
+              </div>
+            </div>
+
+            <div class="sim-body">
+              <!-- Sidebar Rail -->
+              <div class="sim-rail">
+                <div style="display:flex;flex-direction:column;gap:4px;">
+                  <button class="sim-nav-btn active" onclick="switchSimTab('command', this)">&gt;_ Command Center</button>
+                  <button class="sim-nav-btn" onclick="switchSimTab('studio', this)">&#9671; Companion Studio</button>
+                </div>
+                <div style="font-size:0.7rem;opacity:0.72;line-height:1.5;border-top:1px solid rgba(148,163,184,0.2);padding-top:10px;">
+                  <div><strong>Shell:</strong> <span id="simMetaShell">Pearl White</span></div>
+                  <div><strong>Glow:</strong> <span id="simMetaEye">Warm Amber</span></div>
+                  <div><strong>Hotkey:</strong> <span class="mono">Alt+Space</span></div>
+                </div>
+              </div>
+
+              <!-- Live Customizable SVG Character Stage -->
+              <div class="sim-stage-col" id="simStageCol">
+                <div style="width:100%;display:flex;justify-content:space-between;font-size:0.72rem;font-weight:700;opacity:0.78;">
+                  <span id="simCharLabel">Pearl Bot</span>
+                  <span class="mono" id="simStateBadge">IDLE</span>
+                </div>
+
+                <div class="sim-svg-wrap" id="simSvgContainer">
+                  <!-- Dynamic inline SVG injected cleanly by JS using real themePalettes.ts hex stops -->
+                </div>
+
+                <div class="sim-state-grid">
+                  <button class="sim-st-btn active" onclick="setSimState('idle', this)">Idle</button>
+                  <button class="sim-st-btn" onclick="setSimState('listening', this)">Listen</button>
+                  <button class="sim-st-btn" onclick="setSimState('thinking', this)">Think</button>
+                  <button class="sim-st-btn" onclick="setSimState('working', this)">Work</button>
+                  <button class="sim-st-btn" onclick="setSimState('speaking', this)">Speak</button>
+                  <button class="sim-st-btn" onclick="setSimState('success', this)">Done</button>
+                  <button class="sim-st-btn" onclick="setSimState('error', this)">Error</button>
+                  <button class="sim-st-btn" onclick="setSimState('sleeping', this)">Sleep</button>
+                </div>
+              </div>
+
+              <!-- Interactive Right Workspace -->
+              <div class="sim-main-col">
+                <!-- Tab 1: Command Center -->
+                <div id="simPaneCommand" style="display:flex;flex-direction:column;gap:11px;height:100%;">
+                  <div class="sim-cmd-bar">
+                    <input id="simInput" type="text" value="Open Notepad and draft 3 launch bullets" aria-label="Simulator command" />
+                    <button class="btn btn-vermilion" style="padding:7px 14px;font-size:0.8rem;" onclick="runSimCommand()">Run</button>
+                  </div>
+
+                  <div class="sim-chips">
+                    <button class="sim-chip" onclick="runSimPreset('Open Notepad and type 3 launch bullet points', false)">&#128196; Launch Notepad &amp; Draft Note</button>
+                    <button class="sim-chip" onclick="runSimPreset('Summarize what is currently on my screen', false)">&#128421; Read &amp; Summarize Screen</button>
+                    <button class="sim-chip" onclick="runSimPreset('Open Chrome form and inspect controls', false)">&#127760; Open Chrome Form</button>
+                    <button class="sim-chip" onclick="runSimPreset('Send reply email to Grace in Gmail', true)" style="border-color:rgba(245,158,11,0.45);">&#128737; Test Safety Gate (Gmail Send)</button>
+                  </div>
+
+                  <div class="sim-gate-bar" id="simGateBar">
+                    <span>Safety Gate: Confirm irreversible Send action?</span>
+                    <div style="display:flex;gap:6px;">
+                      <button class="btn btn-vermilion" style="padding:5px 11px;font-size:0.74rem;" onclick="resolveSimGate(true)">Confirm</button>
+                      <button class="btn btn-outline-dark" style="padding:5px 11px;font-size:0.74rem;" onclick="resolveSimGate(false)">Cancel</button>
+                    </div>
+                  </div>
+
+                  <div class="sim-timeline" id="simTimeline">
+                    <div class="sim-log-row"><span class="sim-badge" style="background:rgba(16,185,129,0.2);color:#34D399;">READY</span><span>Click any Smart Action Chip above or switch to Companion Studio to customize colors live.</span></div>
+                  </div>
+                </div>
+
+                <!-- Tab 2: Live Companion Studio Customizer -->
+                <div id="simPaneStudio" style="display:none;flex-direction:column;gap:14px;">
+                  <div>
+                    <div style="font-size:0.78rem;font-weight:700;margin-bottom:8px;">Select Character (Live Vector SVG)</div>
+                    <div class="sim-studio-grid">
+                      <button class="sim-chip active" onclick="setSimChar('pearl-bot', this)">Pearl Bot</button>
+                      <button class="sim-chip" onclick="setSimChar('aero-orb', this)">Aero Orb</button>
+                      <button class="sim-chip" onclick="setSimChar('cyber-cat', this)">Cyber Cat</button>
+                      <button class="sim-chip" onclick="setSimChar('mini-dot', this)">Mini Dot</button>
+                    </div>
+                  </div>
+
+                  <div>
+                    <div style="font-size:0.78rem;font-weight:700;margin-bottom:8px;">Shell Finish (3D Ceramic Shader)</div>
+                    <div class="sim-swatch-row">
+                      <button class="sim-swatch active" style="background:#F3F4F6;" title="Pearl White" onclick="setSimShell('pearl-white', this)"></button>
+                      <button class="sim-swatch" style="background:#262B34;" title="Matte Obsidian" onclick="setSimShell('matte-obsidian', this)"></button>
+                      <button class="sim-swatch" style="background:#9BA3AE;" title="Brushed Titanium" onclick="setSimShell('brushed-titanium', this)"></button>
+                      <button class="sim-swatch" style="background:#134E5E;" title="Deep Teal" onclick="setSimShell('deep-teal', this)"></button>
+                    </div>
+                  </div>
+
+                  <div>
+                    <div style="font-size:0.78rem;font-weight:700;margin-bottom:8px;">Eye &amp; Core Glow Accent</div>
+                    <div class="sim-swatch-row">
+                      <button class="sim-swatch active" style="background:#FF9B32;" title="Warm Amber" onclick="setSimEye('warm-amber', this)"></button>
+                      <button class="sim-swatch" style="background:#38BDF8;" title="Electric Cyan" onclick="setSimEye('electric-cyan', this)"></button>
+                      <button class="sim-swatch" style="background:#10B981;" title="Emerald" onclick="setSimEye('emerald', this)"></button>
+                      <button class="sim-swatch" style="background:#A78BFA;" title="Soft Violet" onclick="setSimEye('soft-violet', this)"></button>
+                      <button class="sim-swatch" style="background:#FB7185;" title="Coral" onclick="setSimEye('coral', this)"></button>
+                    </div>
+                  </div>
+
+                  <p style="font-size:0.76rem;opacity:0.78;line-height:1.5;">Move your cursor over the left preview stage — the companion's eyes track your pointer in real time just like the native Windows Tauri overlay.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Static High-DPI Screenshots & Artwork -->
+        <div class="bezel-screen" id="bezelImgWrap" style="display:none;">
           <img
             id="bezelImg"
             src="Peblix-Website-Assets/screenshots/ui-light-mode.png"
@@ -1383,7 +1818,7 @@
           />
         </div>
         <div class="screen-caption">
-          <span id="bezelCaption">Command Center with Smart Action Chips, live Sidecar status, Voice/Hands-Free toggles, and transparent desktop overlay.</span>
+          <span id="bezelCaption">Try the real Apple Liquid Glass Command Center &amp; SVG Character Customizer directly in your browser.</span>
           <a href="https://github.com/peblix-dev/Peblix/releases" target="_blank" rel="noopener" style="color:var(--amber);font-weight:600;">Download Build &rarr;</a>
         </div>
       </div>
@@ -1824,6 +2259,17 @@ ollama pull qwen2.5-vl:7b
     function switchShowcase(key, btn) {
       document.querySelectorAll('.showcase-tab').forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
+      const liveEl = document.getElementById('bezelLiveSim');
+      const imgWrap = document.getElementById('bezelImgWrap');
+      if (key === 'live-sim') {
+        liveEl.style.display = 'block';
+        imgWrap.style.display = 'none';
+        document.getElementById('bezelTitle').textContent = 'Interactive Peblix Desktop UI — Try Companion Studio & Safety Gate Live';
+        document.getElementById('bezelCaption').textContent = 'Try the real Apple Liquid Glass Command Center & SVG Character Customizer directly in your browser.';
+        return;
+      }
+      liveEl.style.display = 'none';
+      imgWrap.style.display = 'block';
       const item = SHOWCASE_DATA[key];
       document.getElementById('bezelImg').src = item.src;
       document.getElementById('bezelTitle').textContent = item.title;
@@ -2099,6 +2545,265 @@ ollama pull qwen2.5-vl:7b
         requestAnimationFrame(step);
       }
     })();
+
+    // --- Live SVG App Simulator Engine (Matches themePalettes.ts + SettingsApp.tsx) ---
+    const SIM_SHELLS = {
+      'pearl-white': { label: 'Pearl White', hi: '#FFFFFF', base: '#F3F4F6', mid: '#E2E6EC', sh: '#BCC5D1' },
+      'matte-obsidian': { label: 'Matte Obsidian', hi: '#4B5563', base: '#2B313C', mid: '#1E222B', sh: '#101319' },
+      'brushed-titanium': { label: 'Brushed Titanium', hi: '#E5E7EB', base: '#B4BCC7', mid: '#8E97A4', sh: '#5B6472' },
+      'deep-teal': { label: 'Deep Teal', hi: '#5EEAD4', base: '#1B5E6F', mid: '#134250', sh: '#0B2934' }
+    };
+    const SIM_EYES = {
+      'warm-amber': { label: 'Warm Amber', inner: '#FFF3D6', bright: '#FFB84D', core: '#FF9B32', deep: '#EA6A0A' },
+      'electric-cyan': { label: 'Electric Cyan', inner: '#E0F2FE', bright: '#7DD3FC', core: '#38BDF8', deep: '#0284C7' },
+      'emerald': { label: 'Emerald', inner: '#D1FAE5', bright: '#34D399', core: '#10B981', deep: '#059669' },
+      'soft-violet': { label: 'Soft Violet', inner: '#F3E8FF', bright: '#C4B5FD', core: '#A78BFA', deep: '#7C3AED' },
+      'coral': { label: 'Coral', inner: '#FFE4E6', bright: '#FDA4AF', core: '#FB7185', deep: '#E11D48' }
+    };
+
+    const simState = { charId: 'pearl-bot', shell: 'pearl-white', eye: 'warm-amber', anim: 'idle', gx: 0, gy: 0 };
+    let simTimers = [];
+
+    function renderSimSvg() {
+      const sh = SIM_SHELLS[simState.shell];
+      const ey = simState.anim === 'error'
+        ? { inner: '#FFE4E6', bright: '#FF7875', core: '#FF4D4F', deep: '#CF1322' }
+        : SIM_EYES[simState.eye];
+      const gx = simState.gx.toFixed(1), gy = simState.gy.toFixed(1);
+      const isSleep = simState.anim === 'sleeping';
+      const isHappy = simState.anim === 'success';
+      const eyeScaleY = isSleep ? '0.15' : isHappy ? '0.65' : '1';
+      const eyeOpacity = isSleep ? '0.45' : '1';
+      const headTilt = simState.anim === 'thinking' ? '-7deg' : '0deg';
+
+      let svg = '';
+      if (simState.charId === 'aero-orb') {
+        svg = `<svg viewBox="0 0 160 166" fill="none">
+          <defs>
+            <radialGradient id="sim-orb-shell" cx="34%" cy="24%" r="78%"><stop offset="0%" stop-color="${sh.hi}" stop-opacity="0.95"/><stop offset="45%" stop-color="${sh.base}" stop-opacity="0.82"/><stop offset="82%" stop-color="${sh.mid}" stop-opacity="0.9"/><stop offset="100%" stop-color="${sh.sh}" stop-opacity="0.96"/></radialGradient>
+            <radialGradient id="sim-orb-core" cx="42%" cy="36%" r="65%"><stop offset="0%" stop-color="${ey.inner}"/><stop offset="45%" stop-color="${ey.bright}"/><stop offset="85%" stop-color="${ey.core}"/><stop offset="100%" stop-color="${ey.deep}"/></radialGradient>
+          </defs>
+          <ellipse cx="80" cy="154" rx="28" ry="5.5" fill="rgba(2,6,23,0.34)"/>
+          <g style="transform-origin:80px 80px;transform:rotate(18deg)"><ellipse cx="80" cy="80" rx="62" ry="22" stroke="${sh.hi}" stroke-width="1.6" stroke-dasharray="18 8 42 10" opacity="0.72"/><circle cx="140" cy="80" r="3.2" fill="${ey.bright}"/></g>
+          <g style="transform-origin:80px 80px;transform:rotate(-24deg)"><ellipse cx="80" cy="80" rx="54" ry="19" stroke="${ey.core}" stroke-width="1.2" stroke-dasharray="28 12" opacity="0.68"/></g>
+          <circle cx="80" cy="80" r="46" fill="url(#sim-orb-shell)" stroke="rgba(100,116,139,0.45)" stroke-width="1.5"/>
+          <circle cx="80" cy="80" r="31" fill="#12161E" stroke="rgba(255,255,255,0.2)" stroke-width="1"/>
+          <g transform="translate(${gx}, ${gy})" opacity="${eyeOpacity}">
+            <circle cx="80" cy="80" r="22" fill="${ey.core}" opacity="0.24"/>
+            <circle cx="80" cy="80" r="14.5" fill="url(#sim-orb-core)"/>
+            <circle cx="75.5" cy="75" r="3.4" fill="#FFFFFF" opacity="0.92"/>
+          </g>
+        </svg>`;
+      } else if (simState.charId === 'cyber-cat') {
+        svg = `<svg viewBox="0 0 160 166" fill="none">
+          <defs>
+            <radialGradient id="sim-cat-shell" cx="34%" cy="22%" r="82%"><stop offset="0%" stop-color="${sh.hi}"/><stop offset="38%" stop-color="${sh.base}"/><stop offset="76%" stop-color="${sh.mid}"/><stop offset="100%" stop-color="${sh.sh}"/></radialGradient>
+            <radialGradient id="sim-cat-iris" cx="44%" cy="38%" r="60%"><stop offset="0%" stop-color="${ey.inner}"/><stop offset="44%" stop-color="${ey.bright}"/><stop offset="84%" stop-color="${ey.core}"/><stop offset="100%" stop-color="${ey.deep}"/></radialGradient>
+          </defs>
+          <ellipse cx="80" cy="157" rx="29" ry="5.5" fill="rgba(2,6,23,0.34)"/>
+          <path d="M104 126 C126 125, 134 111, 126 98" stroke="${sh.mid}" stroke-width="6.5" stroke-linecap="round"/>
+          <circle cx="126" cy="98" r="4" fill="${ey.core}"/>
+          <rect x="59" y="139" width="16" height="11.5" rx="5.7" fill="url(#sim-cat-shell)" stroke="rgba(100,116,139,0.45)"/>
+          <rect x="85" y="139" width="16" height="11.5" rx="5.7" fill="url(#sim-cat-shell)" stroke="rgba(100,116,139,0.45)"/>
+          <rect x="54" y="103" width="52" height="38" rx="19" fill="url(#sim-cat-shell)" stroke="rgba(100,116,139,0.45)"/>
+          <circle cx="80" cy="122" r="4" fill="${ey.core}"/>
+          <g style="transform-origin:80px 96px;transform:rotate(${headTilt});transition:transform 260ms ease">
+            <path d="M32 45 L39 11 L65 31 Z" fill="url(#sim-cat-shell)" stroke="rgba(100,116,139,0.45)"/>
+            <path d="M41 35 L43.5 22 L53 30 Z" fill="${ey.core}" opacity="0.9"/>
+            <path d="M128 45 L121 11 L95 31 Z" fill="url(#sim-cat-shell)" stroke="rgba(100,116,139,0.45)"/>
+            <path d="M119 35 L116.5 22 L107 30 Z" fill="${ey.core}" opacity="0.9"/>
+            <rect x="24" y="25" width="112" height="80" rx="36" fill="url(#sim-cat-shell)" stroke="rgba(100,116,139,0.45)" stroke-width="1.2"/>
+            <rect x="33" y="34" width="94" height="62" rx="26" fill="#12151C"/>
+            <g transform="translate(${gx}, ${gy})" opacity="${eyeOpacity}">
+              <g style="transform-origin:59px 60px;transform:scaleY(${eyeScaleY})"><circle cx="59" cy="60" r="10.2" fill="url(#sim-cat-iris)"/><ellipse cx="59" cy="60" rx="3.4" ry="5.6" fill="#110903"/><circle cx="61.2" cy="57.6" r="2" fill="#FFF"/></g>
+              <g style="transform-origin:101px 60px;transform:scaleY(${eyeScaleY})"><circle cx="101" cy="60" r="10.2" fill="url(#sim-cat-iris)"/><ellipse cx="101" cy="60" rx="3.4" ry="5.6" fill="#110903"/><circle cx="103.2" cy="57.6" r="2" fill="#FFF"/></g>
+            </g>
+            <path d="M72 77.5 Q76 82 80 77.5 Q84 82 88 77.5" stroke="${ey.core}" stroke-width="2.2" stroke-linecap="round"/>
+          </g>
+        </svg>`;
+      } else if (simState.charId === 'mini-dot') {
+        svg = `<svg viewBox="0 0 160 166" fill="none">
+          <defs>
+            <radialGradient id="sim-dot-shell" cx="35%" cy="28%" r="76%"><stop offset="0%" stop-color="${sh.hi}"/><stop offset="45%" stop-color="${sh.base}"/><stop offset="100%" stop-color="${sh.sh}"/></radialGradient>
+            <radialGradient id="sim-dot-core" cx="42%" cy="38%" r="65%"><stop offset="0%" stop-color="${ey.inner}"/><stop offset="46%" stop-color="${ey.bright}"/><stop offset="86%" stop-color="${ey.core}"/><stop offset="100%" stop-color="${ey.deep}"/></radialGradient>
+          </defs>
+          <ellipse cx="80" cy="144" rx="19" ry="4.5" fill="rgba(2,6,23,0.34)"/>
+          <circle cx="80" cy="96" r="30" fill="url(#sim-dot-shell)" stroke="rgba(100,116,139,0.45)" stroke-width="1.4"/>
+          <circle cx="80" cy="96" r="22" fill="#14161C"/>
+          <g transform="translate(${gx}, ${gy})" opacity="${eyeOpacity}">
+            <circle cx="80" cy="96" r="16" fill="${ey.core}" opacity="0.22"/>
+            <circle cx="80" cy="96" r="11" fill="url(#sim-dot-core)"/>
+            <circle cx="76" cy="92" r="2.8" fill="#FFF" opacity="0.92"/>
+          </g>
+        </svg>`;
+      } else {
+        svg = `<svg viewBox="0 0 160 166" fill="none">
+          <defs>
+            <radialGradient id="sim-p-shell" cx="32%" cy="20%" r="82%"><stop offset="0%" stop-color="${sh.hi}"/><stop offset="36%" stop-color="${sh.base}"/><stop offset="74%" stop-color="${sh.mid}"/><stop offset="100%" stop-color="${sh.sh}"/></radialGradient>
+            <radialGradient id="sim-p-iris" cx="44%" cy="38%" r="60%"><stop offset="0%" stop-color="${ey.inner}"/><stop offset="42%" stop-color="${ey.bright}"/><stop offset="82%" stop-color="${ey.core}"/><stop offset="100%" stop-color="${ey.deep}"/></radialGradient>
+          </defs>
+          <ellipse cx="80" cy="157" rx="30" ry="5.5" fill="rgba(2,6,23,0.34)"/>
+          <rect x="57" y="138.5" width="18" height="12.5" rx="6.25" fill="url(#sim-p-shell)" stroke="rgba(100,116,139,0.45)"/>
+          <rect x="85" y="138.5" width="18" height="12.5" rx="6.25" fill="url(#sim-p-shell)" stroke="rgba(100,116,139,0.45)"/>
+          <rect x="36" y="108" width="14" height="23" rx="7" fill="url(#sim-p-shell)" stroke="rgba(100,116,139,0.45)"/>
+          <rect x="110" y="108" width="14" height="23" rx="7" fill="url(#sim-p-shell)" stroke="rgba(100,116,139,0.45)"/>
+          <rect x="51" y="101" width="58" height="40" rx="19.5" fill="url(#sim-p-shell)" stroke="rgba(100,116,139,0.45)"/>
+          <rect x="74" y="119" width="12" height="4.5" rx="2.2" fill="${ey.core}"/>
+          <g style="transform-origin:80px 96px;transform:rotate(${headTilt});transition:transform 260ms ease">
+            <rect x="76.5" y="10" width="7" height="8.5" rx="3" fill="${sh.mid}"/>
+            <circle cx="80" cy="8.5" r="4.2" fill="${ey.core}"/>
+            <circle cx="23.5" cy="60" r="13" fill="${sh.mid}" stroke="rgba(100,116,139,0.45)"/><circle cx="23.5" cy="60" r="6" fill="none" stroke="${ey.core}" stroke-width="1.3"/>
+            <circle cx="136.5" cy="60" r="13" fill="${sh.mid}" stroke="rgba(100,116,139,0.45)"/><circle cx="136.5" cy="60" r="6" fill="none" stroke="${ey.core}" stroke-width="1.3"/>
+            <rect x="24" y="17" width="112" height="86" rx="38" fill="url(#sim-p-shell)" stroke="rgba(100,116,139,0.45)" stroke-width="1.25"/>
+            <rect x="33" y="26" width="94" height="68" rx="28" fill="#12151C"/>
+            <g transform="translate(${gx}, ${gy})" opacity="${eyeOpacity}">
+              <g style="transform-origin:59px 56px;transform:scaleY(${eyeScaleY})"><circle cx="59" cy="56" r="13" fill="${ey.core}" opacity="0.28"/><circle cx="59" cy="56" r="10.4" fill="url(#sim-p-iris)"/><circle cx="59" cy="56" r="4.6" fill="#120903"/><circle cx="61.2" cy="53.6" r="2.1" fill="#FFF"/></g>
+              <g style="transform-origin:101px 56px;transform:scaleY(${eyeScaleY})"><circle cx="101" cy="56" r="13" fill="${ey.core}" opacity="0.28"/><circle cx="101" cy="56" r="10.4" fill="url(#sim-p-iris)"/><circle cx="101" cy="56" r="4.6" fill="#120903"/><circle cx="103.2" cy="53.6" r="2.1" fill="#FFF"/></g>
+            </g>
+            <path d="${isHappy ? 'M71 73 Q80 82 89 73' : 'M73 74.5 Q80 79.8 87 74.5'}" stroke="${ey.core}" stroke-width="2.5" stroke-linecap="round"/>
+          </g>
+        </svg>`;
+      }
+      const el = document.getElementById('simSvgContainer');
+      if (el) el.innerHTML = svg;
+    }
+
+    function toggleSimTheme() {
+      const app = document.getElementById('simAppRoot');
+      const isDark = app.classList.toggle('sim-dark');
+      document.getElementById('simThemeBtn').textContent = isDark ? 'Light UI' : 'Dark UI';
+    }
+
+    function switchSimTab(tab, btn) {
+      document.querySelectorAll('.sim-nav-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('simPaneCommand').style.display = tab === 'command' ? 'flex' : 'none';
+      document.getElementById('simPaneStudio').style.display = tab === 'studio' ? 'flex' : 'none';
+    }
+
+    function setSimState(st, btn) {
+      simState.anim = st;
+      document.getElementById('simStateBadge').textContent = st.toUpperCase();
+      document.querySelectorAll('.sim-st-btn').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      renderSimSvg();
+    }
+
+    function setSimChar(id, btn) {
+      simState.charId = id;
+      document.getElementById('simCharLabel').textContent = CHAR_META[id].name;
+      if (btn) {
+        btn.parentElement.querySelectorAll('.sim-chip').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+      }
+      renderSimSvg();
+    }
+
+    function setSimShell(shellId, btn) {
+      simState.shell = shellId;
+      document.getElementById('simMetaShell').textContent = SIM_SHELLS[shellId].label;
+      btn.parentElement.querySelectorAll('.sim-swatch').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderSimSvg();
+    }
+
+    function setSimEye(eyeId, btn) {
+      simState.eye = eyeId;
+      document.getElementById('simMetaEye').textContent = SIM_EYES[eyeId].label;
+      btn.parentElement.querySelectorAll('.sim-swatch').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderSimSvg();
+    }
+
+    function pushSimLog(badge, color, bg, text) {
+      const box = document.getElementById('simTimeline');
+      const row = document.createElement('div');
+      row.className = 'sim-log-row';
+      row.innerHTML = `<span class="sim-badge" style="background:${bg};color:${color};">${badge}</span><span>${text}</span>`;
+      box.appendChild(row);
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function simTestVoice() {
+      const wave = document.getElementById('simWave');
+      wave.classList.add('is-on');
+      setSimState('listening');
+      document.getElementById('simTimeline').innerHTML = '';
+      pushSimLog('VOICE', '#FF9B32', 'rgba(255,155,50,0.2)', 'Mic armed via Alt+Space — listening for command...');
+      setTimeout(() => {
+        wave.classList.remove('is-on');
+        runSimPreset('Open Notepad and type 3 launch bullet points', false);
+      }, 1500);
+    }
+
+    function runSimCommand() {
+      const v = document.getElementById('simInput').value.trim() || 'Launch Notepad & draft launch notes';
+      const risky = /send|delete|pay|submit|gmail/i.test(v);
+      runSimPreset(v, risky);
+    }
+
+    function runSimPreset(promptText, requiresConfirm) {
+      simTimers.forEach(t => clearTimeout(t));
+      simTimers = [];
+      document.getElementById('simInput').value = promptText;
+      document.getElementById('simGateBar').style.display = 'none';
+      document.getElementById('simTimeline').innerHTML = '';
+
+      pushSimLog('OBSERVE', '#A78BFA', 'rgba(167,139,250,0.2)', 'Captured monitor • Tagged 64 UIA controls via Set-of-Mark.');
+      setSimState('thinking');
+
+      simTimers.push(setTimeout(() => {
+        pushSimLog('PLAN', '#38BDF8', 'rgba(56,189,248,0.2)', `Planned atomic steps for: "${promptText}"`);
+        setSimState('working');
+      }, 750));
+
+      simTimers.push(setTimeout(() => {
+        if (requiresConfirm) {
+          pushSimLog('SAFETY', '#F59E0B', 'rgba(245,158,11,0.2)', 'Hard Backend Safety Gate paused execution — waiting for Confirm.');
+          setSimState('listening');
+          document.getElementById('simGateBar').style.display = 'flex';
+        } else {
+          pushSimLog('ACT', '#38BDF8', 'rgba(56,189,248,0.2)', 'Foreground HWND verified • Clipboard restored safely.');
+          simTimers.push(setTimeout(() => {
+            pushSimLog('VERIFY', '#34D399', 'rgba(16,185,129,0.2)', 'Visual post-check passed! Companion returned to Idle.');
+            setSimState('success');
+            simTimers.push(setTimeout(() => setSimState('idle'), 1400));
+          }, 800));
+        }
+      }, 1550));
+    }
+
+    function resolveSimGate(approved) {
+      document.getElementById('simGateBar').style.display = 'none';
+      if (approved) {
+        pushSimLog('CONFIRMED', '#34D399', 'rgba(16,185,129,0.2)', 'User confirmed action • Executed safely and verified.');
+        setSimState('success');
+        setTimeout(() => setSimState('idle'), 1400);
+      } else {
+        pushSimLog('CANCELLED', '#FB7185', 'rgba(251,113,133,0.2)', 'Safety Gate cancelled by user — zero OS mutation made.');
+        setSimState('idle');
+      }
+    }
+
+    // Live cursor eye-tracking inside simulator SVG
+    const simStageCol = document.getElementById('simStageCol');
+    if (simStageCol) {
+      window.addEventListener('mousemove', (e) => {
+        const svgEl = document.getElementById('simSvgContainer');
+        if (!svgEl) return;
+        const r = svgEl.getBoundingClientRect();
+        if (r.width === 0) return;
+        const dx = Math.max(-5, Math.min(5, ((e.clientX - (r.left + r.width / 2)) / 220) * 5));
+        const dy = Math.max(-3.5, Math.min(3.5, ((e.clientY - (r.top + r.height / 2)) / 220) * 3.5));
+        if (Math.abs(dx - simState.gx) > 0.25 || Math.abs(dy - simState.gy) > 0.25) {
+          simState.gx = dx;
+          simState.gy = dy;
+          const eyeGroup = svgEl.querySelector('g[transform^="translate("]');
+          if (eyeGroup) eyeGroup.setAttribute('transform', `translate(${dx.toFixed(1)}, ${dy.toFixed(1)})`);
+        }
+      }, { passive: true });
+    }
+    renderSimSvg();
   </script>
 </body>
 </html>
