@@ -975,6 +975,237 @@
       transform: translateY(0);
     }
 
+    /* Interactive Cursor Halo & Click Ripple (Desktop Fine Pointer) */
+    #peblix-cursor-ring,
+    #peblix-cursor-dot {
+      position: fixed;
+      top: 0;
+      left: 0;
+      pointer-events: none;
+      z-index: 9999;
+      opacity: 0;
+      will-change: transform, opacity;
+      transition: opacity 0.25s ease, width 0.22s ease, height 0.22s ease, border-color 0.2s ease, background-color 0.2s ease;
+    }
+    #peblix-cursor-ring {
+      width: 38px;
+      height: 38px;
+      border-radius: 999px;
+      border: 1.5px solid rgba(255, 155, 50, 0.58);
+      background: radial-gradient(circle, rgba(255, 155, 50, 0.12), transparent 72%);
+      box-shadow: 0 0 22px rgba(255, 155, 50, 0.18);
+    }
+    #peblix-cursor-ring.is-hover {
+      width: 54px;
+      height: 54px;
+      border-color: var(--vermilion);
+      background: radial-gradient(circle, rgba(217, 78, 40, 0.16), transparent 70%);
+    }
+    #peblix-cursor-ring.is-active-task {
+      border-color: var(--emerald);
+      box-shadow: 0 0 28px rgba(16, 185, 129, 0.35);
+    }
+    #peblix-cursor-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--amber);
+      box-shadow: 0 0 12px rgba(255, 155, 50, 0.85);
+    }
+    .peblix-ripple {
+      position: fixed;
+      width: 16px;
+      height: 16px;
+      border-radius: 999px;
+      border: 2px solid var(--amber);
+      pointer-events: none;
+      z-index: 9998;
+      transform: translate(-50%, -50%) scale(0.4);
+      animation: rippleOut 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes rippleOut {
+      0% { opacity: 0.9; transform: translate(-50%, -50%) scale(0.4); }
+      100% { opacity: 0; transform: translate(-50%, -50%) scale(3.4); }
+    }
+    @media (pointer: coarse), (prefers-reduced-motion: reduce) {
+      #peblix-cursor-ring, #peblix-cursor-dot { display: none !important; }
+    }
+
+    /* Card Cursor Spotlight */
+    .bench-panel, .loop-card, .safety-card, .char-card {
+      position: relative;
+      overflow: hidden;
+    }
+    .bench-panel::after, .loop-card::after, .safety-card::after, .char-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.25s ease;
+      background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 155, 50, 0.14), transparent 68%);
+    }
+    .bench-panel:hover::after, .loop-card:hover::after, .safety-card:hover::after, .char-card:hover::after {
+      opacity: 1;
+    }
+
+    /* Stage Box 3D Gaze + Set-of-Mark Floating Tags */
+    .stage-box {
+      perspective: 750px;
+    }
+    .stage-spotlight {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: radial-gradient(220px circle at var(--sx, 50%) var(--sy, 48%), rgba(255, 155, 50, 0.22), transparent 68%);
+      transition: opacity 0.2s ease;
+    }
+    .som-tag {
+      position: absolute;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: rgba(18, 20, 24, 0.88);
+      border: 1px solid rgba(255, 155, 50, 0.55);
+      color: #FDE68A;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.45);
+      opacity: 0;
+      transform: scale(0.86) translateY(6px);
+      transition: opacity 0.28s ease, transform 0.28s ease;
+      pointer-events: none;
+    }
+    .stage-box.show-som .som-tag {
+      opacity: 1;
+      transform: scale(1) translateY(0);
+    }
+    .som-tag.t1 { top: 18px; left: 18px; }
+    .som-tag.t2 { top: 22px; right: 18px; border-color: rgba(56, 189, 248, 0.6); color: #BAE6FD; }
+    .som-tag.t3 { bottom: 16px; left: 22px; border-color: rgba(16, 185, 129, 0.6); color: #A7F3D0; }
+
+    /* Live Floating Desktop Companion Dock (Mirrors Windows Peblix Overlay) */
+    #floating-buddy {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      z-index: 85;
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding: 8px 12px 8px 8px;
+      border-radius: 999px;
+      background: rgba(20, 22, 28, 0.86);
+      color: #F4F1EA;
+      border: 1px solid rgba(255, 155, 50, 0.34);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      box-shadow: 0 20px 44px -10px rgba(0, 0, 0, 0.48), 0 0 0 1px rgba(255, 255, 255, 0.06) inset;
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease, border-color 0.25s ease;
+      user-select: none;
+    }
+    #floating-buddy.is-gliding {
+      transform: translate3d(calc(-50vw + 190px), -140px, 0) scale(1.12);
+      border-color: var(--emerald);
+      box-shadow: 0 28px 60px -10px rgba(16, 185, 129, 0.35);
+    }
+    #floating-buddy.is-hidden {
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(24px) scale(0.9);
+    }
+    .buddy-avatar-btn {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 40% 35%, rgba(255, 155, 50, 0.24), #0D0F14 72%);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      position: relative;
+      padding: 0;
+      overflow: hidden;
+      transition: transform 0.2s ease;
+    }
+    .buddy-avatar-btn:hover { transform: scale(1.07); }
+    .buddy-avatar-btn img {
+      width: 40px;
+      height: 40px;
+      object-fit: contain;
+      will-change: transform;
+      transition: transform 0.12s ease-out;
+    }
+    .buddy-meta {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.25;
+      min-width: 132px;
+    }
+    .buddy-title {
+      font-family: var(--font-display);
+      font-size: 0.78rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .buddy-status {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: var(--chalk-muted);
+    }
+    .buddy-glide-btn {
+      background: rgba(255, 155, 50, 0.18);
+      color: #FCD34D;
+      border: 1px solid rgba(255, 155, 50, 0.4);
+      border-radius: 999px;
+      padding: 5px 10px;
+      font-size: 0.71rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+    .buddy-glide-btn:hover { background: rgba(255, 155, 50, 0.3); }
+    .buddy-close {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: none;
+      background: transparent;
+      color: var(--chalk-muted);
+      cursor: pointer;
+      font-size: 0.9rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .buddy-close:hover { color: #fff; background: rgba(255,255,255,0.1); }
+    #buddy-restore-pill {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      z-index: 84;
+      display: none;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: var(--charcoal);
+      color: var(--limestone);
+      border: 1px solid rgba(255, 155, 50, 0.4);
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: var(--shadow-dark);
+    }
+    @media (max-width: 640px) {
+      #floating-buddy { right: 12px; bottom: 12px; padding: 6px 10px 6px 6px; }
+      .buddy-meta { min-width: 105px; }
+      #floating-buddy.is-gliding { transform: translate3d(-20px, -110px, 0) scale(1.06); }
+    }
+
     @media (max-width: 980px) {
       .hero-grid, .bench-split, .split-grid { grid-template-columns: 1fr; }
       .loop-grid, .gallery-grid { grid-template-columns: repeat(2, 1fr); }
@@ -1073,7 +1304,11 @@
           </div>
         </div>
 
-        <div class="stage-box">
+        <div class="stage-box" id="heroStageBox">
+          <div class="stage-spotlight" id="stageSpotlight"></div>
+          <span class="som-tag t1">[12] Search Input</span>
+          <span class="som-tag t2">[48] Target UIA</span>
+          <span class="som-tag t3">[85] Verify Gate</span>
           <img
             id="stageImg"
             class="stage-img"
@@ -1394,6 +1629,26 @@ cd .. &amp;&amp; npm install &amp;&amp; npm run tauri:dev</pre>
     </div>
   </footer>
 
+  <!-- Spring Physics Cursor Halo + Floating Live Companion Dock -->
+  <div id="peblix-cursor-ring" aria-hidden="true"></div>
+  <div id="peblix-cursor-dot" aria-hidden="true"></div>
+
+  <div id="floating-buddy" aria-label="Interactive Peblix Companion">
+    <button class="buddy-avatar-btn" id="buddyAvatarBtn" title="Click to switch character" onclick="cycleFloatingChar()">
+      <img id="buddyImg" src="Peblix-Website-Assets/characters/png/pearl-bot-idle.png" alt="Floating Companion" />
+    </button>
+    <div class="buddy-meta">
+      <div class="buddy-title">
+        <span class="state-dot" id="buddyDot" style="background:#10B981;"></span>
+        <span id="buddyName">Pearl Bot</span>
+      </div>
+      <div class="buddy-status" id="buddyStatus">Idle &bull; ~45 MB RAM</div>
+    </div>
+    <button class="buddy-glide-btn" id="buddyGlideBtn" onclick="triggerWebGlide()" title="Shortcut: Alt + Space">Glide Demo</button>
+    <button class="buddy-close" onclick="toggleBuddyVisibility(false)" title="Hide (Alt + H)" aria-label="Hide floating companion">&times;</button>
+  </div>
+  <button id="buddy-restore-pill" onclick="toggleBuddyVisibility(true)" title="Restore (Alt + H)">Show Companion</button>
+
   <!-- DeskDive-Style Install Dialog -->
   <dialog id="install-dialog" class="studio-dialog" aria-labelledby="installDialogTitle">
     <div class="dialog-head">
@@ -1533,6 +1788,8 @@ ollama pull qwen2.5-vl:7b
     function abortDemo() {
       clearDemoTimers();
       document.getElementById('abortBtn').style.display = 'none';
+      const stageBox = document.getElementById('heroStageBox');
+      if (stageBox) stageBox.classList.remove('show-som');
       updateHeroStage('idle', '#10B981');
       document.getElementById('traceText').innerHTML =
         '<span style="color:#FCA5A5;font-weight:600;">[ABORTED]</span> Task stopped instantly via Esc kill-switch.';
@@ -1543,18 +1800,20 @@ ollama pull qwen2.5-vl:7b
       const cmd = document.getElementById('cmdInput').value.trim() || 'Open YouTube and play lofi focus beats';
       const trace = document.getElementById('traceText');
       const abortBtn = document.getElementById('abortBtn');
+      const stageBox = document.getElementById('heroStageBox');
       abortBtn.style.display = 'inline-block';
 
       const flow = [
-        ['listening', '#FF9B32', '[LISTEN]', `Captured command: "${cmd}"`],
-        ['thinking', '#F59E0B', '[OBSERVE]', 'Tagging 85 viewport UIA elements (Set-of-Mark)...'],
-        ['working', '#38BDF8', '[ACT]', 'Foreground focus guard passed. Executing step...'],
-        ['success', '#10B981', '[VERIFY]', 'Visual post-check verified. Returning to Idle.']
+        ['listening', '#FF9B32', '[LISTEN]', `Captured command: "${cmd}"`, false],
+        ['thinking', '#F59E0B', '[OBSERVE]', 'Tagging 85 viewport UIA elements (Set-of-Mark)...', true],
+        ['working', '#38BDF8', '[ACT]', 'Foreground focus guard passed. Executing step...', true],
+        ['success', '#10B981', '[VERIFY]', 'Visual post-check verified. Returning to Idle.', false]
       ];
 
-      flow.forEach(([st, col, tag, msg], i) => {
+      flow.forEach(([st, col, tag, msg, showSom], i) => {
         const t = setTimeout(() => {
           updateHeroStage(st, col);
+          if (stageBox) stageBox.classList.toggle('show-som', showSom);
           trace.innerHTML = `<span style="color:${col};font-weight:600;">${tag}</span> ${msg}`;
           if (i === flow.length - 1) abortBtn.style.display = 'none';
         }, i * 1050);
@@ -1654,10 +1913,192 @@ ollama pull qwen2.5-vl:7b
     }, { threshold: 0.12 });
     document.querySelectorAll('.reveal').forEach(el => revealObs.observe(el));
 
-    // Esc kills active demo
+    // Esc kills active demo, Alt+Space glides companion, Alt+H toggles visibility
     window.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && demoTimers.length) abortDemo();
+      if (e.key === 'Escape') {
+        if (demoTimers.length) abortDemo();
+        if (glideTimers.length) stopWebGlide(true);
+      }
+      if (e.altKey && e.code === 'Space') {
+        e.preventDefault();
+        triggerWebGlide();
+      }
+      if (e.altKey && (e.key === 'h' || e.key === 'H')) {
+        e.preventDefault();
+        const buddy = document.getElementById('floating-buddy');
+        toggleBuddyVisibility(buddy.classList.contains('is-hidden'));
+      }
     });
+
+    // --- Interactive Cursor Spring Physics + Gaze Tracking + Floating Companion ---
+    const CHAR_ORDER = ['pearl-bot', 'aero-orb', 'cyber-cat', 'mini-dot'];
+    let buddyCharIdx = 0;
+    let buddyHidden = false;
+    let glideTimers = [];
+
+    function setBuddyVisual(state, colorHex, text) {
+      const charKey = CHAR_ORDER[buddyCharIdx];
+      const { src } = resolveCharStateSrc(charKey, state);
+      document.getElementById('buddyImg').src = src;
+      document.getElementById('buddyName').textContent = CHAR_META[charKey].name;
+      document.getElementById('buddyDot').style.background = colorHex;
+      document.getElementById('buddyStatus').textContent = text;
+    }
+
+    function cycleFloatingChar() {
+      buddyCharIdx = (buddyCharIdx + 1) % CHAR_ORDER.length;
+      setBuddyVisual('success', '#FF9B32', 'Switched live!');
+      setTimeout(() => {
+        if (!glideTimers.length) syncBuddyToSection();
+      }, 1100);
+    }
+
+    function toggleBuddyVisibility(show) {
+      buddyHidden = !show;
+      document.getElementById('floating-buddy').classList.toggle('is-hidden', buddyHidden);
+      document.getElementById('buddy-restore-pill').style.display = buddyHidden ? 'inline-flex' : 'none';
+    }
+
+    function stopWebGlide(aborted) {
+      glideTimers.forEach(t => clearTimeout(t));
+      glideTimers = [];
+      document.getElementById('floating-buddy').classList.remove('is-gliding');
+      document.getElementById('peblix-cursor-ring').classList.remove('is-active-task');
+      if (aborted) {
+        setBuddyVisual('idle', '#EF4444', 'Esc Aborted!');
+        setTimeout(() => syncBuddyToSection(), 1200);
+      } else {
+        syncBuddyToSection();
+      }
+    }
+
+    function triggerWebGlide() {
+      if (buddyHidden) toggleBuddyVisibility(true);
+      glideTimers.forEach(t => clearTimeout(t));
+      glideTimers = [];
+      const buddy = document.getElementById('floating-buddy');
+      const ring = document.getElementById('peblix-cursor-ring');
+      buddy.classList.add('is-gliding');
+      ring.classList.add('is-active-task');
+
+      const seq = [
+        ['listening', '#FF9B32', 'Listening (Alt+Space)...'],
+        ['thinking', '#F59E0B', 'SoM Vision Scanning...'],
+        ['working', '#38BDF8', 'Executing Focus-Safe...'],
+        ['success', '#10B981', 'Done! Returning to dock']
+      ];
+      seq.forEach(([st, col, msg], idx) => {
+        glideTimers.push(setTimeout(() => {
+          setBuddyVisual(st, col, msg);
+          if (idx === seq.length - 1) {
+            glideTimers.push(setTimeout(() => stopWebGlide(false), 1100));
+          }
+        }, idx * 950));
+      });
+    }
+
+    function syncBuddyToSection() {
+      if (glideTimers.length) return;
+      const y = window.scrollY;
+      const h = document.documentElement.scrollHeight;
+      const pct = y / Math.max(1, h - window.innerHeight);
+      if (pct < 0.2) setBuddyVisual('idle', '#10B981', 'Idle • ~45 MB RAM');
+      else if (pct < 0.45) setBuddyVisual('working', '#38BDF8', 'Inspecting App UI...');
+      else if (pct < 0.72) setBuddyVisual('thinking', '#F59E0B', '85 UIA Tags Ready');
+      else setBuddyVisual('success', '#FF9B32', '4 Companions Live!');
+    }
+    window.addEventListener('scroll', syncBuddyToSection, { passive: true });
+
+    // Damped Spring Cursor Halo + Hero 3D Gaze + Card Spotlight
+    (function initCursorAndGaze() {
+      const finePointer = window.matchMedia('(pointer: fine)').matches && !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const ring = document.getElementById('peblix-cursor-ring');
+      const dot = document.getElementById('peblix-cursor-dot');
+      const heroBox = document.getElementById('heroStageBox');
+      const heroImg = document.getElementById('stageImg');
+      const buddyImg = document.getElementById('buddyImg');
+
+      let tx = window.innerWidth * 0.5, ty = window.innerHeight * 0.5;
+      let cx = tx, cy = ty, vx = 0, vy = 0;
+      let activePointer = false;
+
+      window.addEventListener('mousemove', (e) => {
+        tx = e.clientX;
+        ty = e.clientY;
+        if (!activePointer && finePointer) {
+          activePointer = true;
+          ring.style.opacity = '1';
+          dot.style.opacity = '1';
+        }
+        dot.style.transform = `translate3d(${tx - 4}px, ${ty - 4}px, 0)`;
+
+        // Subtle cursor gaze on floating companion avatar
+        if (buddyImg) {
+          const rect = buddyImg.getBoundingClientRect();
+          const dx = Math.max(-1, Math.min(1, (tx - (rect.left + rect.width / 2)) / 260));
+          const dy = Math.max(-1, Math.min(1, (ty - (rect.top + rect.height / 2)) / 260));
+          buddyImg.style.transform = `translate3d(${dx * 3.5}px, ${dy * 3}px, 0) rotate(${dx * 6}deg)`;
+        }
+
+        // Hero stage 3D tilt + amber spotlight
+        if (heroBox && heroImg) {
+          const r = heroBox.getBoundingClientRect();
+          if (tx >= r.left && tx <= r.right && ty >= r.top && ty <= r.bottom) {
+            const px = ((tx - r.left) / r.width) * 100;
+            const py = ((ty - r.top) / r.height) * 100;
+            heroBox.style.setProperty('--sx', `${px}%`);
+            heroBox.style.setProperty('--sy', `${py}%`);
+            const rx = ((ty - r.top) / r.height - 0.5) * -12;
+            const ry = ((tx - r.left) / r.width - 0.5) * 14;
+            heroImg.style.transform = `rotateX(${rx}deg) rotateY(${ry}deg) scale(1.03)`;
+          } else {
+            heroImg.style.transform = '';
+          }
+        }
+
+        // Hover ring expansion
+        const hoverTarget = e.target && e.target.closest('a, button, input, .char-card, .loop-card');
+        ring.classList.toggle('is-hover', !!hoverTarget);
+      }, { passive: true });
+
+      // Card spotlight coordinates
+      document.querySelectorAll('.bench-panel, .loop-card, .safety-card, .char-card').forEach(card => {
+        card.addEventListener('mousemove', (e) => {
+          const r = card.getBoundingClientRect();
+          card.style.setProperty('--mx', `${e.clientX - r.left}px`);
+          card.style.setProperty('--my', `${e.clientY - r.top}px`);
+        }, { passive: true });
+      });
+
+      // Concentric click ripple
+      window.addEventListener('mousedown', (e) => {
+        if (!finePointer) return;
+        const rip = document.createElement('span');
+        rip.className = 'peblix-ripple';
+        rip.style.left = `${e.clientX}px`;
+        rip.style.top = `${e.clientY}px`;
+        document.body.appendChild(rip);
+        setTimeout(() => rip.remove(), 580);
+      });
+
+      if (finePointer) {
+        function step() {
+          const stiffness = 0.16;
+          const damping = 0.68;
+          vx = vx * damping + (tx - cx) * stiffness;
+          vy = vy * damping + (ty - cy) * stiffness;
+          cx += vx;
+          cy += vy;
+          const speed = Math.hypot(vx, vy);
+          const stretch = Math.min(1.28, 1 + speed * 0.015);
+          const angle = Math.atan2(vy, vx) * (180 / Math.PI);
+          const w = ring.offsetWidth / 2;
+          ring.style.transform = `translate3d(${cx - w}px, ${cy - w}px, 0) rotate(${angle}deg) scale(${stretch}, ${1 / stretch})`;
+          requestAnimationFrame(step);
+        }
+        requestAnimationFrame(step);
+      }
+    })();
   </script>
 </body>
 </html>
