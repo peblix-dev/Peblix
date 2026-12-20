@@ -32,6 +32,24 @@ Most desktop agents are heavy Electron apps that eat 400+ MB of RAM or rely on b
 
 ---
 
+## 🎭 4 Selectable Characters
+
+Customize your companion's shell finish (`Pearl White`, `Matte Obsidian`, `Brushed Titanium`, `Deep Teal`), eye & core glow (`Warm Amber`, `Electric Cyan`, `Emerald`, `Soft Violet`, `Coral`), overlay size (`Mini`, `Standard`, `Large`), and idle opacity — all reflected live on your desktop.
+
+| <img src="docs/Peblix-Website-Assets/characters/png/pearl-bot-idle.png" alt="Pearl Bot" width="135" /> | <img src="docs/Peblix-Website-Assets/characters/png/aero-orb-idle.png" alt="Aero Orb" width="135" /> | <img src="docs/Peblix-Website-Assets/characters/png/cyber-cat-idle.png" alt="Cyber Cat" width="135" /> | <img src="docs/Peblix-Website-Assets/characters/png/mini-dot-idle.png" alt="Mini Dot" width="135" /> |
+| :---: | :---: | :---: | :---: |
+| **Pearl Bot**<br /><sub>3D ceramic desk companion</sub> | **Aero Orb**<br /><sub>Frosted glass orbital core</sub> | **Cyber Cat**<br /><sub>Articulated ears + visor</sub> | **Mini Dot**<br /><sub>Stealth corner micro-orb</sub> |
+
+---
+
+## 🌈 8 Expressive Live States
+
+| <img src="docs/Peblix-Website-Assets/characters/png/pearl-bot-idle.png" alt="Idle" width="76" /> | <img src="docs/Peblix-Website-Assets/characters/png/pearl-bot-listening.png" alt="Listening" width="76" /> | <img src="docs/Peblix-Website-Assets/characters/png/pearl-bot-thinking.png" alt="Thinking" width="76" /> | <img src="docs/Peblix-Website-Assets/characters/png/pearl-bot-working.png" alt="Working" width="76" /> | <img src="docs/Peblix-Website-Assets/characters/png/pearl-bot-speaking.png" alt="Speaking" width="76" /> | <img src="docs/Peblix-Website-Assets/characters/png/pearl-bot-success.png" alt="Success" width="76" /> | <img src="docs/Peblix-Website-Assets/characters/png/pearl-bot-error.png" alt="Error" width="76" /> | <img src="docs/Peblix-Website-Assets/characters/png/pearl-bot-sleeping.png" alt="Sleeping" width="76" /> |
+| :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| `Idle` | `Listening` | `Thinking` | `Working` | `Speaking` | `Success` | `Error` | `Sleeping` |
+
+---
+
 ## ⌨️ Global Shortcuts
 
 | Shortcut | Action |

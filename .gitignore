@@ -39,3 +39,7 @@ Thumbs.db
 desktop.ini
 .vscode/
 .idea/
+
+# Local marketing video pipeline & renders
+promo-video/
+
