@@ -50,6 +50,14 @@ Customize your companion's shell finish (`Pearl White`, `Matte Obsidian`, `Brush
 
 ---
 
+## 🖥️ Apple Liquid Glass UI (Light Mode)
+
+| Command Center | Companion Studio |
+| :---: | :---: |
+| <img src="assets/ui-light-mode.png" alt="Peblix Command Center — Light Mode" width="100%" /> | <img src="assets/studio-light-mode.png" alt="Peblix Companion Studio — Light Mode" width="100%" /> |
+
+---
+
 ## ⌨️ Global Shortcuts
 
 | Shortcut | Action |
