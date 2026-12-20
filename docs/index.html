@@ -26,24 +26,25 @@
 
   <style>
     :root {
-      /* Architectural Studio Palette */
-      --limestone: #F4F1EA;
-      --limestone-elevated: #FBF9F4;
-      --limestone-subtle: #EAE5D9;
-      --walnut-line: #CFC6B4;
-      --charcoal: #121418;
-      --charcoal-elevated: #1A1D24;
-      --charcoal-subtle: #232730;
-      --charcoal-line: rgba(244, 241, 234, 0.13);
-      --ink-dark: #141518;
-      --slate: #3B3F47;
-      --chalk: #DDD8CE;
-      --chalk-muted: #9FA6B2;
-      --vermilion: #D94E28;
-      --vermilion-hover: #BA3F1D;
+      /* Peblix Signature Palette — Pearl Ice, Midnight Obsidian-Teal, Sky Cyan, Warm Amber & Violet */
+      --limestone: #F8FAFC;
+      --limestone-elevated: #FFFFFF;
+      --limestone-subtle: #F1F5F9;
+      --walnut-line: #E2E8F0;
+      --charcoal: #070B14;
+      --charcoal-elevated: #0E1626;
+      --charcoal-subtle: #162236;
+      --charcoal-line: rgba(148, 163, 184, 0.16);
+      --ink-dark: #0F172A;
+      --slate: #475569;
+      --chalk: #E2E8F0;
+      --chalk-muted: #94A3B8;
+      --vermilion: #0284C7;
+      --vermilion-hover: #0369A1;
       --amber: #FF9B32;
       --emerald: #10B981;
-      --sky: #0284C7;
+      --sky: #0EA5E9;
+      --violet: #A78BFA;
       --coral: #EF4444;
 
       --font-display: "Space Grotesk", system-ui, sans-serif;
@@ -54,8 +55,8 @@
       --radius-sm: 10px;
       --radius-md: 16px;
       --radius-lg: 22px;
-      --shadow-light: 0 24px 60px -28px rgba(20, 21, 24, 0.2);
-      --shadow-dark: 0 28px 72px -24px rgba(0, 0, 0, 0.65);
+      --shadow-light: 0 24px 64px -26px rgba(15, 23, 42, 0.16);
+      --shadow-dark: 0 30px 76px -22px rgba(2, 6, 23, 0.72);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -98,7 +99,7 @@
       border-bottom: 1px solid var(--walnut-line);
     }
     .scene-dark {
-      background: var(--charcoal);
+      background: linear-gradient(180deg, #070B14 0%, #092333 55%, #070B14 100%);
       color: var(--limestone);
       border-bottom: 1px solid var(--charcoal-line);
     }
@@ -109,18 +110,18 @@
       top: 0; left: 0; right: 0;
       z-index: 60;
       padding: 14px 0;
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
       transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease;
     }
     header#site-header.is-light-scene {
-      background: rgba(244, 241, 234, 0.84);
-      border-bottom: 1px solid rgba(207, 198, 180, 0.72);
+      background: rgba(248, 250, 252, 0.84);
+      border-bottom: 1px solid rgba(203, 213, 225, 0.72);
       color: var(--ink-dark);
     }
     header#site-header.is-dark-scene {
-      background: rgba(18, 20, 24, 0.84);
-      border-bottom: 1px solid rgba(244, 241, 234, 0.12);
+      background: rgba(7, 11, 20, 0.86);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.16);
       color: var(--limestone);
     }
     .nav-inner {
@@ -201,56 +202,57 @@
     .btn:active { transform: translateY(1px); }
 
     .btn-vermilion {
-      background: var(--vermilion);
-      color: #F8F5EE;
-      border-color: #EB663E;
-      box-shadow: 0 10px 26px -10px rgba(217, 78, 40, 0.55);
+      background: linear-gradient(135deg, #0284C7 0%, #0EA5E9 100%);
+      color: #FFFFFF;
+      border-color: rgba(56, 189, 248, 0.55);
+      box-shadow: 0 10px 28px -8px rgba(14, 165, 233, 0.5);
     }
     .btn-vermilion:hover {
-      background: var(--vermilion-hover);
+      background: linear-gradient(135deg, #0369A1 0%, #0284C7 100%);
       transform: translateY(-1px);
     }
 
     .hdr-ghost {
-      background: rgba(236, 231, 220, 0.9);
+      background: rgba(241, 245, 249, 0.92);
       color: var(--ink-dark);
-      border-color: var(--walnut-line);
+      border-color: #CBD5E1;
     }
     header.is-dark-scene .hdr-ghost {
-      background: rgba(35, 39, 48, 0.9);
+      background: rgba(15, 23, 42, 0.88);
       color: var(--limestone);
-      border-color: #3E434E;
+      border-color: rgba(148, 163, 184, 0.28);
     }
     .hdr-ghost:hover {
       transform: translateY(-1px);
     }
 
     .btn-outline-light {
-      background: transparent;
+      background: rgba(255, 255, 255, 0.04);
       color: var(--limestone);
-      border-color: rgba(244, 241, 234, 0.28);
+      border-color: rgba(148, 163, 184, 0.32);
     }
     .btn-outline-light:hover {
-      background: rgba(244, 241, 234, 0.08);
-      border-color: rgba(244, 241, 234, 0.5);
+      background: rgba(56, 189, 248, 0.12);
+      border-color: rgba(56, 189, 248, 0.52);
     }
     .btn-outline-dark {
-      background: var(--limestone-elevated);
+      background: #FFFFFF;
       color: var(--ink-dark);
-      border-color: var(--walnut-line);
+      border-color: #CBD5E1;
     }
     .btn-outline-dark:hover {
-      background: var(--limestone-subtle);
-      border-color: #B4A890;
+      background: #F1F5F9;
+      border-color: #94A3B8;
     }
 
-    /* Scene 1: Cover Hero */
+    /* Scene 1: Cover Hero — Apple Liquid Glass Ice + Sky & Warm Amber Ambient Glow */
     .hero-scene {
       padding: 118px 0 84px;
       background:
-        radial-gradient(circle at 76% 24%, rgba(255, 155, 50, 0.12), transparent 36%),
-        radial-gradient(circle at 18% 72%, rgba(217, 78, 40, 0.08), transparent 34%),
-        var(--limestone);
+        radial-gradient(circle at 78% 22%, rgba(14, 165, 233, 0.13), transparent 36%),
+        radial-gradient(circle at 18% 72%, rgba(255, 155, 50, 0.10), transparent 34%),
+        radial-gradient(circle at 52% 10%, rgba(167, 139, 250, 0.08), transparent 36%),
+        linear-gradient(180deg, #F8FAFC 0%, #F1F5F9 100%);
       overflow: hidden;
     }
     .cover-kicker {
@@ -451,7 +453,7 @@
       flex: 1;
       border: none;
       background: transparent;
-      color: #F4F1EA;
+      color: #F8FAFC;
       font-size: 0.88rem;
       padding: 8px 10px;
       outline: none;
@@ -554,8 +556,8 @@
     }
 
     .display-bezel {
-      background: #0A0C10;
-      border: 1px solid rgba(207, 198, 180, 0.25);
+      background: #060911;
+      border: 1px solid rgba(148, 163, 184, 0.24);
       border-radius: var(--radius-lg);
       padding: 14px;
       box-shadow: var(--shadow-dark);
@@ -564,6 +566,8 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
       padding: 4px 8px 12px;
       font-family: var(--font-mono);
       font-size: 0.76rem;
@@ -975,6 +979,129 @@
       transform: translateY(0);
     }
 
+    /* Self-Playing 3-Scene Windows Workflow Reel */
+    .reel-shell {
+      background: radial-gradient(circle at 75% 22%, rgba(14, 165, 233, 0.16), transparent 42%),
+                  radial-gradient(circle at 22% 80%, rgba(167, 139, 250, 0.14), transparent 42%),
+                  linear-gradient(145deg, #060911 0%, #092333 60%, #070B14 100%);
+      border-radius: 14px;
+      padding: 20px;
+      color: #F8FAFC;
+      position: relative;
+      overflow: hidden;
+      min-height: 455px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .reel-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .reel-step-pills {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .reel-step-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      color: #CBD5E1;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .reel-step-pill.active {
+      background: rgba(14, 165, 233, 0.2);
+      border-color: #38BDF8;
+      color: #FFFFFF;
+      box-shadow: 0 0 18px rgba(56, 189, 248, 0.24);
+    }
+    .reel-progress-track {
+      height: 3px;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .reel-progress-bar {
+      height: 100%;
+      width: 33.3%;
+      background: linear-gradient(90deg, #38BDF8, #FF9B32);
+      transition: width 0.35s ease;
+    }
+    .reel-stage {
+      display: grid;
+      grid-template-columns: 1.28fr 0.72fr;
+      gap: 20px;
+      align-items: center;
+      flex: 1;
+    }
+    .reel-win {
+      background: rgba(15, 23, 42, 0.84);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      border-radius: 14px;
+      padding: 16px;
+      box-shadow: 0 22px 48px rgba(0, 0, 0, 0.5);
+      backdrop-filter: blur(12px);
+      min-height: 270px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .reel-win-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: #94A3B8;
+      margin-bottom: 12px;
+    }
+    .reel-buddy-card {
+      background: rgba(15, 23, 42, 0.72);
+      border: 1px solid rgba(56, 189, 248, 0.24);
+      border-radius: 16px;
+      padding: 18px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+    .reel-buddy-card img {
+      width: 138px;
+      height: 138px;
+      object-fit: contain;
+      filter: drop-shadow(0 16px 24px rgba(0, 0, 0, 0.55));
+      animation: floatIdle 3.2s ease-in-out infinite;
+    }
+    .reel-caption-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(148, 163, 184, 0.14);
+      flex-wrap: wrap;
+    }
+    @media (max-width: 820px) {
+      .reel-stage { grid-template-columns: 1fr; }
+    }
+
     /* Interactive Live Peblix Desktop Simulator (Inside #showcase) */
     .sim-app {
       background: #F6F8FB;
@@ -1133,8 +1260,8 @@
       border-color: rgba(255, 255, 255, 0.1);
     }
     .sim-st-btn.active {
-      border-color: var(--vermilion);
-      background: rgba(217, 78, 40, 0.14);
+      border-color: var(--sky);
+      background: rgba(14, 165, 233, 0.14);
       color: var(--vermilion);
     }
     .sim-app.sim-dark .sim-st-btn.active {
@@ -1307,8 +1434,8 @@
     #peblix-cursor-ring.is-hover {
       width: 54px;
       height: 54px;
-      border-color: var(--vermilion);
-      background: radial-gradient(circle, rgba(217, 78, 40, 0.16), transparent 70%);
+      border-color: var(--sky);
+      background: radial-gradient(circle, rgba(14, 165, 233, 0.18), transparent 70%);
     }
     #peblix-cursor-ring.is-active-task {
       border-color: var(--emerald);
@@ -1405,7 +1532,7 @@
       padding: 8px 12px 8px 8px;
       border-radius: 999px;
       background: rgba(20, 22, 28, 0.86);
-      color: #F4F1EA;
+      color: #F8FAFC;
       border: 1px solid rgba(255, 155, 50, 0.34);
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
@@ -1674,7 +1801,8 @@
       </div>
 
       <div class="showcase-tabs">
-        <button class="showcase-tab active" onclick="switchShowcase('live-sim', this)">Interactive App UI (Live Demo)</button>
+        <button class="showcase-tab active" onclick="switchShowcase('reel', this)">Workflow Reel (01&ndash;03)</button>
+        <button class="showcase-tab" onclick="switchShowcase('live-sim', this)">Interactive App UI (Live)</button>
         <button class="showcase-tab" onclick="switchShowcase('command-center', this)">Command Center (Light UI)</button>
         <button class="showcase-tab" onclick="switchShowcase('studio', this)">Companion Studio (Light UI)</button>
         <button class="showcase-tab" onclick="switchShowcase('banner', this)">Official Key Artwork</button>
@@ -1682,12 +1810,56 @@
 
       <div class="display-bezel reveal">
         <div class="bezel-bar">
-          <span id="bezelTitle">Interactive Peblix Desktop UI &mdash; Try Companion Studio &amp; Safety Gate Live</span>
-          <span>Live SVG Engine &bull; Real App Theme Tokens</span>
+          <span id="bezelTitle">Peblix v1.0.0 Desktop Workflow Reel &mdash; Pearl Ice &times; Midnight Teal</span>
+          <span>~45 MB Idle &bull; Set-of-Mark &bull; Safety Gate</span>
         </div>
 
-        <!-- Live Interactive Desktop App Simulator -->
-        <div id="bezelLiveSim" class="bezel-screen">
+        <!-- 1. Self-Playing 3-Scene Windows Workflow Reel -->
+        <div id="bezelReel" class="bezel-screen">
+          <div class="reel-shell">
+            <div>
+              <div class="reel-topbar" style="margin-bottom:10px;">
+                <div class="reel-step-pills">
+                  <button class="reel-step-pill active" id="reelPill0" onclick="setReelSlide(0, true)">01 / 03 &bull; 45 MB Idle</button>
+                  <button class="reel-step-pill" id="reelPill1" onclick="setReelSlide(1, true)">02 / 03 &bull; SoM Vision</button>
+                  <button class="reel-step-pill" id="reelPill2" onclick="setReelSlide(2, true)">03 / 03 &bull; Safety Gate</button>
+                </div>
+                <button class="sim-pill" id="reelPlayBtn" style="color:#E2E8F0;border-color:rgba(148,163,184,0.3);background:rgba(15,23,42,0.7);" onclick="toggleReelAuto()">Pause Auto</button>
+              </div>
+              <div class="reel-progress-track"><div class="reel-progress-bar" id="reelProgress"></div></div>
+            </div>
+
+            <div class="reel-stage">
+              <!-- Stylized Windows 11 Task / App Viewport -->
+              <div class="reel-win" id="reelWinContent">
+                <!-- Populated dynamically for Slide 01 / 02 / 03 -->
+              </div>
+
+              <!-- Synced Companion State & Telemetry -->
+              <div class="reel-buddy-card">
+                <div class="console-badge" style="margin-bottom:2px;">
+                  <span class="state-dot" id="reelDot" style="background:#10B981;"></span>
+                  <span id="reelStateLabel">Pearl Bot &bull; Idle</span>
+                </div>
+                <img id="reelCharImg" src="Peblix-Website-Assets/characters/png/pearl-bot-idle.png" alt="Peblix Companion in Demo Reel" />
+                <div class="mono" id="reelPillNote" style="font-size:0.74rem;color:#BAE6FD;background:rgba(14,165,233,0.12);border:1px solid rgba(56,189,248,0.28);padding:5px 11px;border-radius:999px;">
+                  ~45.2 MB RAM &bull; 0.4% CPU
+                </div>
+              </div>
+            </div>
+
+            <div class="reel-caption-bar">
+              <div>
+                <div id="reelHeadline" style="font-family:var(--font-display);font-size:1.12rem;font-weight:700;color:#FFFFFF;">10&times; Lighter than Electron. ~45 MB Idle RAM.</div>
+                <div id="reelSub" style="font-size:0.84rem;color:#94A3B8;">Native Tauri v2 + Windows WebView2 idles quietly until you summon it with Alt + Space.</div>
+              </div>
+              <span class="mono" style="font-size:0.74rem;color:#FF9B32;">PEBLIX v1.0.0 &bull; MIT</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. Live Interactive Desktop App Simulator -->
+        <div id="bezelLiveSim" class="bezel-screen" style="display:none;">
           <div class="sim-app" id="simAppRoot">
             <div class="sim-titlebar">
               <div class="sim-brand">
@@ -2007,31 +2179,31 @@ cd .. &amp;&amp; npm install &amp;&amp; npm run tauri:dev</pre>
         </div>
       </div>
 
-      <!-- Brand Palette Swatches -->
+      <!-- Peblix Signature Brand Palette Swatches -->
       <div class="swatch-grid reveal">
-        <button class="swatch-btn" onclick="copySwatch('#F4F1EA', this)">
-          <div class="swatch-fill" style="background:#F4F1EA;"></div>
-          <strong>Limestone</strong><span class="mono">#F4F1EA</span>
+        <button class="swatch-btn" onclick="copySwatch('#F8FAFC', this)">
+          <div class="swatch-fill" style="background:#F8FAFC;"></div>
+          <strong>Pearl Ice</strong><span class="mono">#F8FAFC</span>
         </button>
-        <button class="swatch-btn" onclick="copySwatch('#121418', this)">
-          <div class="swatch-fill" style="background:#121418;"></div>
-          <strong>Charcoal</strong><span class="mono">#121418</span>
+        <button class="swatch-btn" onclick="copySwatch('#070B14', this)">
+          <div class="swatch-fill" style="background:#070B14;"></div>
+          <strong>Midnight</strong><span class="mono">#070B14</span>
         </button>
-        <button class="swatch-btn" onclick="copySwatch('#D94E28', this)">
-          <div class="swatch-fill" style="background:#D94E28;"></div>
-          <strong>Vermilion</strong><span class="mono">#D94E28</span>
+        <button class="swatch-btn" onclick="copySwatch('#092333', this)">
+          <div class="swatch-fill" style="background:#092333;"></div>
+          <strong>Deep Teal</strong><span class="mono">#092333</span>
         </button>
         <button class="swatch-btn" onclick="copySwatch('#FF9B32', this)">
           <div class="swatch-fill" style="background:#FF9B32;"></div>
-          <strong>Amber Glow</strong><span class="mono">#FF9B32</span>
+          <strong>Warm Amber</strong><span class="mono">#FF9B32</span>
         </button>
-        <button class="swatch-btn" onclick="copySwatch('#0284C7', this)">
-          <div class="swatch-fill" style="background:#0284C7;"></div>
-          <strong>Sky</strong><span class="mono">#0284C7</span>
+        <button class="swatch-btn" onclick="copySwatch('#0EA5E9', this)">
+          <div class="swatch-fill" style="background:#0EA5E9;"></div>
+          <strong>Sky Cyan</strong><span class="mono">#0EA5E9</span>
         </button>
-        <button class="swatch-btn" onclick="copySwatch('#10B981', this)">
-          <div class="swatch-fill" style="background:#10B981;"></div>
-          <strong>Emerald</strong><span class="mono">#10B981</span>
+        <button class="swatch-btn" onclick="copySwatch('#A78BFA', this)">
+          <div class="swatch-fill" style="background:#A78BFA;"></div>
+          <strong>Violet Glow</strong><span class="mono">#A78BFA</span>
         </button>
       </div>
 
@@ -2259,22 +2431,141 @@ ollama pull qwen2.5-vl:7b
     function switchShowcase(key, btn) {
       document.querySelectorAll('.showcase-tab').forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
+      const reelEl = document.getElementById('bezelReel');
       const liveEl = document.getElementById('bezelLiveSim');
       const imgWrap = document.getElementById('bezelImgWrap');
+      reelEl.style.display = 'none';
+      liveEl.style.display = 'none';
+      imgWrap.style.display = 'none';
+
+      if (key === 'reel') {
+        reelEl.style.display = 'block';
+        document.getElementById('bezelTitle').textContent = 'Peblix v1.0.0 Desktop Workflow Reel — Pearl Ice × Midnight Teal';
+        document.getElementById('bezelCaption').textContent = 'Auto-playing 3-scene walkthrough: ~45 MB idle RAM, Set-of-Mark UIA tagging, and Hard Safety Gate.';
+        return;
+      }
       if (key === 'live-sim') {
         liveEl.style.display = 'block';
-        imgWrap.style.display = 'none';
         document.getElementById('bezelTitle').textContent = 'Interactive Peblix Desktop UI — Try Companion Studio & Safety Gate Live';
         document.getElementById('bezelCaption').textContent = 'Try the real Apple Liquid Glass Command Center & SVG Character Customizer directly in your browser.';
         return;
       }
-      liveEl.style.display = 'none';
       imgWrap.style.display = 'block';
       const item = SHOWCASE_DATA[key];
       document.getElementById('bezelImg').src = item.src;
       document.getElementById('bezelTitle').textContent = item.title;
       document.getElementById('bezelCaption').textContent = item.caption;
     }
+
+    // --- 3-Scene Self-Playing Desktop Workflow Reel ---
+    const REEL_SLIDES = [
+      {
+        state: 'idle',
+        dot: '#10B981',
+        label: 'Pearl Bot • Idle',
+        note: '~45.2 MB RAM • 0.4% CPU',
+        headline: '10× Lighter than Electron. ~45 MB Idle RAM.',
+        sub: 'Native Tauri v2 + Windows WebView2 idles quietly until you summon it with Alt + Space.',
+        winHtml: `
+          <div class="reel-win-head"><span>Task Manager &mdash; Processes</span><span style="color:#34D399;">LIVE BENCHMARK</span></div>
+          <div style="display:flex;flex-direction:column;gap:14px;">
+            <div>
+              <div style="display:flex;justify-content:space-between;font-size:0.84rem;margin-bottom:6px;">
+                <strong>Peblix.exe <span style="color:#38BDF8;font-size:0.74rem;">(Tauri v2 + WebView2)</span></strong>
+                <span class="mono" style="color:#34D399;">45.2 MB &bull; 0.4% CPU</span>
+              </div>
+              <div class="bar-track" style="background:rgba(255,255,255,0.08);"><div style="height:100%;width:11%;border-radius:999px;background:linear-gradient(90deg,#10B981,#38BDF8);"></div></div>
+            </div>
+            <div>
+              <div style="display:flex;justify-content:space-between;font-size:0.84rem;color:#94A3B8;margin-bottom:6px;">
+                <span>Typical Electron AI Agent</span>
+                <span class="mono">468.0 MB &bull; 7.8% CPU</span>
+              </div>
+              <div class="bar-track" style="background:rgba(255,255,255,0.08);"><div style="height:100%;width:92%;border-radius:999px;background:#64748B;opacity:0.55;"></div></div>
+            </div>
+            <div class="mono" style="font-size:0.74rem;color:#CBD5E1;background:rgba(2,132,199,0.12);border:1px solid rgba(56,189,248,0.25);padding:9px 11px;border-radius:8px;">
+              [SYSTEM] Zero bundled Chromium • DPAPI keys encrypted at rest.
+            </div>
+          </div>`
+      },
+      {
+        state: 'working',
+        dot: '#38BDF8',
+        label: 'Pearl Bot • Working',
+        note: 'SoM Tagged: [12] [24] [48]',
+        headline: 'Set-of-Mark Vision. Observe → Reason → Act.',
+        sub: 'Tags up to 85 active UIA controls and checks Foreground Focus Guard before every keystroke.',
+        winHtml: `
+          <div class="reel-win-head"><span>Untitled - Notepad (HWND Verified ✓)</span><span class="mono" style="color:#FF9B32;">[24] Text Area</span></div>
+          <div style="display:flex;flex-direction:column;gap:10px;">
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <span class="mono" style="font-size:0.7rem;padding:2px 8px;border-radius:6px;background:rgba(255,155,50,0.18);border:1px solid rgba(255,155,50,0.5);color:#FDE68A;">[12] File Menu</span>
+              <span class="mono" style="font-size:0.7rem;padding:2px 8px;border-radius:6px;background:rgba(56,189,248,0.18);border:1px solid rgba(56,189,248,0.5);color:#BAE6FD;">[24] Document Editor</span>
+              <span class="mono" style="font-size:0.7rem;padding:2px 8px;border-radius:6px;background:rgba(167,139,250,0.2);border:1px solid rgba(167,139,250,0.5);color:#DDD6FE;">[48] Save</span>
+            </div>
+            <div class="mono" style="font-size:0.8rem;line-height:1.65;background:#050912;border:1px solid rgba(56,189,248,0.28);padding:12px;border-radius:10px;color:#E2E8F0;">
+              &bull; Peblix v1.0.0 — Tauri v2 + Rust<br/>
+              &bull; ~45 MB Idle RAM &amp; Set-of-Mark UIA<br/>
+              &bull; MIT Open-Source for Windows 10/11<span style="color:#38BDF8;">|</span>
+            </div>
+          </div>`
+      },
+      {
+        state: 'listening',
+        dot: '#FF9B32',
+        label: 'Pearl Bot • Safety Gate',
+        note: 'Paused for Confirm / Esc',
+        headline: 'Risky Clicks Pause for You. Instant Esc Abort.',
+        sub: 'Send, Delete, Submit, or Pay actions always require explicit user confirmation — never skipped.',
+        winHtml: `
+          <div class="reel-win-head"><span>Mail — Reply to Grace</span><span style="color:#FF9B32;">SAFETY GATE LOCKED</span></div>
+          <div style="display:flex;flex-direction:column;gap:12px;">
+            <div style="font-size:0.8rem;color:#CBD5E1;background:#050912;padding:11px;border-radius:9px;border:1px solid rgba(148,163,184,0.18);">
+              "Hi Grace, sharing the v1.0.0 benchmarks and demo links now."
+            </div>
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border-radius:10px;background:rgba(255,155,50,0.14);border:1px solid rgba(255,155,50,0.45);flex-wrap:wrap;">
+              <span style="font-size:0.78rem;font-weight:700;color:#FDE68A;">[85] Send detected — Confirm action?</span>
+              <div style="display:flex;gap:6px;">
+                <button class="btn btn-vermilion" style="padding:5px 12px;font-size:0.72rem;" onclick="setReelSlide(0, true)">Confirm</button>
+                <button class="btn btn-outline-light" style="padding:5px 12px;font-size:0.72rem;" onclick="setReelSlide(0, true)">Esc Abort</button>
+              </div>
+            </div>
+          </div>`
+      }
+    ];
+    let reelIdx = 0;
+    let reelAuto = true;
+    let reelInterval = null;
+
+    function setReelSlide(idx, pauseAuto) {
+      reelIdx = idx;
+      if (pauseAuto && reelAuto) toggleReelAuto();
+      const s = REEL_SLIDES[idx];
+      document.getElementById('reelWinContent').innerHTML = s.winHtml;
+      document.getElementById('reelDot').style.background = s.dot;
+      document.getElementById('reelStateLabel').textContent = s.label;
+      document.getElementById('reelCharImg').src = `${ASSET_BASE}/pearl-bot-${s.state}.png`;
+      document.getElementById('reelPillNote').textContent = s.note;
+      document.getElementById('reelHeadline').textContent = s.headline;
+      document.getElementById('reelSub').textContent = s.sub;
+      document.getElementById('reelProgress').style.width = `${((idx + 1) / REEL_SLIDES.length) * 100}%`;
+      [0, 1, 2].forEach(i => document.getElementById(`reelPill${i}`).classList.toggle('active', i === idx));
+    }
+
+    function toggleReelAuto() {
+      reelAuto = !reelAuto;
+      document.getElementById('reelPlayBtn').textContent = reelAuto ? 'Pause Auto' : 'Auto Play';
+      if (reelInterval) { clearInterval(reelInterval); reelInterval = null; }
+      if (reelAuto) {
+        reelInterval = setInterval(() => {
+          setReelSlide((reelIdx + 1) % REEL_SLIDES.length, false);
+        }, 3800);
+      }
+    }
+    setReelSlide(0, false);
+    reelInterval = setInterval(() => {
+      if (reelAuto) setReelSlide((reelIdx + 1) % REEL_SLIDES.length, false);
+    }, 3800);
 
     function setGalleryState(state, btn) {
       document.querySelectorAll('.state-tab').forEach(b => b.classList.remove('active'));
