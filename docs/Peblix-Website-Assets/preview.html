@@ -1,0 +1,94 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>AI Desktop Companion â€” Website Asset Kit</title>
+<link rel="stylesheet" href="theme/tokens.css" />
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: var(--adc-font-sans);
+    background: radial-gradient(circle at 20% 0%, #092333 0%, #060B11 55%);
+    color: #F8FAFC;
+    min-height: 100vh;
+    padding: 40px 24px 80px;
+  }
+  .wrap { max-width: 1120px; margin: 0 auto; }
+  header { display: flex; align-items: center; gap: 16px; margin-bottom: 36px; }
+  header img { width: 48px; height: 48px; }
+  h1 { margin: 0; font-size: 24px; font-weight: 700; }
+  p.sub { margin: 4px 0 0; color: #94A3B8; font-size: 14px; }
+  h2 { font-size: 15px; text-transform: uppercase; letter-spacing: 0.08em; color: #FF9B32; margin: 36px 0 14px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 16px; }
+  .card {
+    background: var(--adc-glass-surface);
+    border: 1px solid var(--adc-glass-border);
+    border-radius: 18px;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    backdrop-filter: blur(12px);
+  }
+  .thumb {
+    width: 140px; height: 140px;
+    display: flex; align-items: center; justify-content: center;
+    background-image: linear-gradient(45deg, rgba(255,255,255,.04) 25%, transparent 25%),
+      linear-gradient(-45deg, rgba(255,255,255,.04) 25%, transparent 25%),
+      linear-gradient(45deg, transparent 75%, rgba(255,255,255,.04) 75%),
+      linear-gradient(-45deg, transparent 75%, rgba(255,255,255,.04) 75%);
+    background-size: 16px 16px;
+    background-position: 0 0, 0 8px, 8px -8px, -8px 0;
+    border-radius: 14px;
+    padding: 10px;
+  }
+  .thumb img { max-width: 100%; max-height: 100%; object-fit: contain; }
+  .name { font-size: 13px; font-weight: 600; color: #E2E8F0; text-align: center; }
+  .path { font-family: var(--adc-font-mono); font-size: 11px; color: #64748B; text-align: center; word-break: break-all; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <img src="logos/brand-emblem.svg" alt="Brand Emblem" />
+    <div>
+      <h1>AI Desktop Companion â€” Website Asset Kit</h1>
+      <p class="sub">Transparent PNGs, standalone SVGs, favicons, theme tokens, and React TSX components ready for direct website use.</p>
+    </div>
+  </header>
+
+  <h2>Logos &amp; Hero Banner (logos/ &amp; root)</h2>
+  <div class="grid">
+    <div class="card"><div class="thumb"><img src="peblix-hero-banner.jpg" /></div><div class="name">Peblix Hero Banner (16:9)</div><div class="path">peblix-hero-banner.jpg</div></div>
+    <div class="card"><div class="thumb"><img src="logos/brand-emblem.svg" /></div><div class="name">Brand Emblem (Vector SVG)</div><div class="path">logos/brand-emblem.svg</div></div>
+    <div class="card"><div class="thumb"><img src="logos/brand-emblem-512.png" /></div><div class="name">Brand Emblem (512px PNG)</div><div class="path">logos/brand-emblem-512.png</div></div>
+    <div class="card"><div class="thumb"><img src="logos/app-icon.png" /></div><div class="name">App Icon PNG</div><div class="path">logos/app-icon.png</div></div>
+    <div class="card"><div class="thumb"><img src="logos/icon-main.png" /></div><div class="name">Desktop Icon Main</div><div class="path">logos/icon-main.png</div></div>
+  </div>
+
+  <h2>4 Companion Characters â€” Vector SVG (characters/svg/)</h2>
+  <div class="grid">
+    <div class="card"><div class="thumb"><img src="characters/svg/pearl-bot.svg" /></div><div class="name">Pearl Bot (SVG)</div><div class="path">characters/svg/pearl-bot.svg</div></div>
+    <div class="card"><div class="thumb"><img src="characters/svg/aero-orb.svg" /></div><div class="name">Aero Orb (SVG)</div><div class="path">characters/svg/aero-orb.svg</div></div>
+    <div class="card"><div class="thumb"><img src="characters/svg/cyber-cat.svg" /></div><div class="name">Cyber Cat (SVG)</div><div class="path">characters/svg/cyber-cat.svg</div></div>
+    <div class="card"><div class="thumb"><img src="characters/svg/mini-dot.svg" /></div><div class="name">Mini Dot (SVG)</div><div class="path">characters/svg/mini-dot.svg</div></div>
+  </div>
+
+  <h2>Transparent High-Res PNGs (characters/png/)</h2>
+  <div class="grid">
+    <div class="card"><div class="thumb"><img src="characters/png/pearl-bot-idle.png" /></div><div class="name">Pearl Bot â€” Idle</div><div class="path">characters/png/pearl-bot-idle.png</div></div>
+    <div class="card"><div class="thumb"><img src="characters/png/pearl-bot-listening.png" /></div><div class="name">Pearl Bot â€” Listening</div><div class="path">characters/png/pearl-bot-listening.png</div></div>
+    <div class="card"><div class="thumb"><img src="characters/png/pearl-bot-working.png" /></div><div class="name">Pearl Bot â€” Working</div><div class="path">characters/png/pearl-bot-working.png</div></div>
+    <div class="card"><div class="thumb"><img src="characters/png/pearl-bot-success.png" /></div><div class="name">Pearl Bot â€” Success</div><div class="path">characters/png/pearl-bot-success.png</div></div>
+    <div class="card"><div class="thumb"><img src="characters/png/aero-orb-idle.png" /></div><div class="name">Aero Orb â€” Idle</div><div class="path">characters/png/aero-orb-idle.png</div></div>
+    <div class="card"><div class="thumb"><img src="characters/png/cyber-cat-idle.png" /></div><div class="name">Cyber Cat â€” Idle</div><div class="path">characters/png/cyber-cat-idle.png</div></div>
+    <div class="card"><div class="thumb"><img src="characters/png/mini-dot-idle.png" /></div><div class="name">Mini Dot â€” Idle</div><div class="path">characters/png/mini-dot-idle.png</div></div>
+    <div class="card"><div class="thumb"><img src="characters/png/cyber-cat-success.png" /></div><div class="name">Cyber Cat â€” Success</div><div class="path">characters/png/cyber-cat-success.png</div></div>
+  </div>
+</div>
+</body>
+</html>
+

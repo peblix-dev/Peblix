@@ -1,0 +1,15 @@
+:root {
+  --adc-bg-obsidian: #060B11;
+  --adc-bg-deep-teal: #092333;
+  --adc-glass-surface: rgba(255, 255, 255, 0.03);
+  --adc-glass-border: rgba(255, 255, 255, 0.08);
+  --adc-ceramic-pearl: #F3F4F6;
+  --adc-ceramic-shadow: #BCC5D1;
+  --adc-visor-black: #17191E;
+  --adc-accent-amber: #FF9B32;
+  --adc-accent-cyan: #38BDF8;
+  --adc-accent-emerald: #10B981;
+  --adc-accent-coral: #FF4D4F;
+  --adc-font-sans: "Plus Jakarta Sans", "Inter", system-ui, -apple-system, sans-serif;
+  --adc-font-mono: "JetBrains Mono", "Cascadia Code", Consolas, monospace;
+}

@@ -1,0 +1,103 @@
+@keyframes waveBar {
+  0%, 100% {
+    transform: scaleY(0.35);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.wave-bar {
+  transform-origin: center;
+  animation: waveBar 0.72s ease-in-out infinite;
+}
+
+@keyframes armWorkLeft {
+  0%, 100% {
+    transform: rotate(6deg);
+  }
+  50% {
+    transform: rotate(-28deg);
+  }
+}
+
+@keyframes armWorkRight {
+  0%, 100% {
+    transform: rotate(-6deg);
+  }
+  50% {
+    transform: rotate(28deg);
+  }
+}
+
+.arm-work-left {
+  transform-origin: 48px 113px;
+  animation: armWorkLeft 0.52s ease-in-out infinite;
+}
+
+.arm-work-right {
+  transform-origin: 112px 113px;
+  animation: armWorkRight 0.52s ease-in-out infinite;
+}
+
+@keyframes errorShake {
+  0%, 100% {
+    transform: translateX(0px);
+  }
+  20% {
+    transform: translateX(-3px);
+  }
+  40% {
+    transform: translateX(3px);
+  }
+  60% {
+    transform: translateX(-2px);
+  }
+  80% {
+    transform: translateX(2px);
+  }
+}
+
+.animate-error-shake {
+  animation: errorShake 0.42s ease-in-out 2;
+}
+
+@keyframes shadowFloatSync {
+  0%, 100% {
+    transform: scaleX(1) scaleY(1);
+    opacity: 0.42;
+  }
+  50% {
+    transform: scaleX(0.84) scaleY(0.85);
+    opacity: 0.25;
+  }
+}
+
+@keyframes shadowHopSync {
+  0%, 100% {
+    transform: scaleX(1) scaleY(1);
+    opacity: 0.44;
+  }
+  30% {
+    transform: scaleX(0.68) scaleY(0.75);
+    opacity: 0.18;
+  }
+  60% {
+    transform: scaleX(0.95) scaleY(0.95);
+    opacity: 0.38;
+  }
+  80% {
+    transform: scaleX(0.8) scaleY(0.82);
+    opacity: 0.24;
+  }
+}
+
+.shadow-float-sync {
+  transform-origin: 80px 157px;
+  animation: shadowFloatSync 3.4s ease-in-out infinite;
+}
+
+.shadow-hop-sync {
+  transform-origin: 80px 157px;
+  animation: shadowHopSync 0.75s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}

@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" fill="none">
+  <defs>
+    <linearGradient id="shellGrad" x1="256" y1="24" x2="256" y2="488" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="55%" stop-color="#F3F4F6"/>
+      <stop offset="100%" stop-color="#C9D1DD"/>
+    </linearGradient>
+    <radialGradient id="visorGrad" cx="50%" cy="38%" r="65%">
+      <stop offset="0%" stop-color="#252934"/>
+      <stop offset="65%" stop-color="#17191E"/>
+      <stop offset="100%" stop-color="#0B0D11"/>
+    </radialGradient>
+    <radialGradient id="eyeGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFB84D"/>
+      <stop offset="65%" stop-color="#FF9B32"/>
+      <stop offset="100%" stop-color="#FF7A00"/>
+    </radialGradient>
+    <filter id="amberBlur" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="12" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  <rect x="28" y="28" width="456" height="456" rx="128" fill="url(#shellGrad)"/>
+  <rect x="56" y="56" width="400" height="400" rx="104" fill="url(#visorGrad)"/>
+  <path d="M96 92 C190 68 322 68 416 92 C360 144 152 144 96 92 Z" fill="#FFFFFF" opacity="0.09"/>
+  <rect x="158" y="182" width="64" height="148" rx="32" fill="url(#eyeGlow)" filter="url(#amberBlur)"/>
+  <rect x="290" y="182" width="64" height="148" rx="32" fill="url(#eyeGlow)" filter="url(#amberBlur)"/>
+  <circle cx="178" cy="216" r="10" fill="#FFF7E6" opacity="0.88"/>
+  <circle cx="310" cy="216" r="10" fill="#FFF7E6" opacity="0.88"/>
+</svg>
